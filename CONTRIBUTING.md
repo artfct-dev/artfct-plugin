@@ -1,9 +1,10 @@
 # Contributing to the Artfct plugin
 
-This repo is the Artfct plugin. The repo root is the package, and it loads in two formats:
+This repo is the Artfct plugin. The repo root is the package, and it loads in three formats:
 
 - **Agent Plugins 1.0.0** for Codex, Cursor, VS Code, GitHub Copilot, OpenClaw, Hermes and the other [compatible clients](https://agent-plugins.org/compatible-clients).
 - **The Claude plugin format** for Claude Code, the Claude app, Cowork and Grok Build, through the marketplace in `.claude-plugin/marketplace.json`.
+- **The Antigravity plugin format** for the Antigravity App, Antigravity CLI (`agy`), and IDE extensions, through `.antigravity-plugin/plugin.json` and `mcp_config.json`.
 
 This repo owns the skills. Edit them here, not in the Artfct app.
 
@@ -12,14 +13,17 @@ This repo owns the skills. Edit them here, not in the Artfct app.
 ```text
 plugin.json                         Agent Plugins manifest
 mcp.json                            Agent Plugins MCP config (streamable-http)
+.antigravity-plugin/plugin.json     Antigravity Marketplace manifest
+mcp_config.json                     Antigravity MCP config (remote HTTPS + OAuth)
 .claude-plugin/plugin.json          Claude manifest
 .claude-plugin/marketplace.json     Claude marketplace (source "./", this repo)
 .claude-plugin/icon.png             Claude icon
 .mcp.json                           Claude MCP config (type: http)
-skills/<name>/SKILL.md              shared by both formats
-agents/artfct-librarian.md          Claude Code subagent (read-only library search)
+skills/<name>/SKILL.md              shared across all formats
+agents/artfct-librarian.md          portable read-only subagent (Antigravity + Claude Code)
 hooks/hooks.json                    Claude SessionStart hook (static note)
-assets/artfct-logo.svg              logo for the README
+rules/artfct.md                     Antigravity model-decision rule for search/publish grounding
+assets/artfct-logo.svg              1:1 padded logo (Marketplace icon + README)
 README.md                           user-facing: install, what it does, what data it sends
 CONTRIBUTING.md                     these rules
 LICENSE
@@ -33,13 +37,13 @@ Keep `.claude-plugin/` and `.mcp.json` where they are. Claude finds them only at
 
 ## Rules for every change
 
-- **Keep both manifests in step.** `version`, `description`, `author`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json` and `.claude-plugin/plugin.json`. The server URL matches in `mcp.json` and `.mcp.json`.
+- **Keep all three manifests in step.** `version`, `description`, `author`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. The server URL matches in `mcp.json`, `.mcp.json`, and `mcp_config.json`.
 - **Keep `plugin.json` closed.** Only fields from the [1.0.0 manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). Claude-only fields such as `displayName` and `privacyPolicyUrl` go only in `.claude-plugin/plugin.json`. Client-specific behavior goes under `extensions` with a reverse-domain key.
 - **Match spec versions.** The `$schema` in `plugin.json` and `mcp.json` name the same Agent Plugins version.
 - **Stay inside the package.** Every file the plugin uses lives in this repo. No symlinks out of it, and no `../` paths.
 - **Skills are flat.** Each skill is `skills/<name>/SKILL.md`, exactly one level down. Its frontmatter has a `name` equal to the directory name and a non-empty `description` ([Agent Skills spec](https://agentskills.io/specification)). Starters and references sit next to it in `assets/` and `references/`.
 - **No local runtime.** The plugin runs no scripts and needs no Node, Python or binaries on the person's computer. The one exception is the Claude `SessionStart` hook in `hooks/hooks.json`, which only prints a fixed note with `printf`: no network, no file reads, no script file. Keep it that way. That is why `artfct-init` is not here. The only MCP server is the hosted `https://artfct.dev/mcp`.
-- **Claude-only components.** `agents/` and `hooks/` are read by Claude Code and ignored by other clients. Plugin agents cannot set `hooks`, `mcpServers` or `permissionMode`. The librarian's `tools` list uses Claude's plugin tool names (`mcp__plugin_artfct_artfct__<tool>`); if the plugin name or the `.mcp.json` server key changes, update it. Keep the librarian read-only.
+- **Claude-only hook.** `hooks/` is read by Claude Code and ignored by other clients. `agents/artfct-librarian.md` is shared with Antigravity, so it sets no client-specific frontmatter. Claude plugin agents cannot set `hooks`, `mcpServers` or `permissionMode` anyway. The librarian is read-only by its instructions, not by a `tools` allowlist.
 - **MausBot loads it differently.** OpenMausBot desktop does not read `.claude-plugin/marketplace.json`; it registers the remote MCP server from `mcp.json` and imports the `skills/` folder. Keep the `mcp.json` URL and the `skills/<name>/SKILL.md` shape stable so that path keeps working, and read the installed version back from `version` in `plugin.json`.
 - **Skills defer to the server.** The `artfct-{publish,search,collaborate,data}` skills mirror the server's `get_guidance` topics word for word. The `onboard` skill only drives the server's onboarding steps, so the `host` values it names must be ones the server accepts. Change the server guidance first, then the skill here.
 
@@ -98,6 +102,18 @@ A conforming client enforces the list below on this package. It is the [client c
 ```sh
 # Claude format
 claude plugin validate .
+
+# Antigravity format (strict on everything except expected multi-tool files)
+agy plugin validate --json . | jq -e '
+  .manifest as $manifest |
+  [.findings[] | select(
+    .severity == "error" or (
+      .severity == "warning" and
+      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md") and
+      (.file != "plugin.json" or $manifest == "plugin.json")
+    )
+  )] | length == 0
+'
 
 # Agent Plugins format: both documents against the canonical 1.0.0 schemas
 npx -y ajv-cli@5 validate --spec=draft2020 --strict=false \
