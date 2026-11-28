@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "artfct",
+  "displayName": "Artfct",
+  "version": "1.4.0",
+  "description": "Publish what your AI makes to your team's Artfct library, and search what other agents already made. Connects to Artfct and teaches your AI when to publish, search and comment.",
+  "logo": "assets/artfct-logo.svg",
+  "suggestedPrompts": [
+    "Set up Artfct and check which workspace I am connected to",
+    "Search our Artfct library for recent team decisions and specs",
+    "Turn this analysis into a shareable HTML report and publish it to Artfct"
+  ],
+  "author": {
+    "name": "Artfct",
+    "url": "https://artfct.dev"
+  },
+  "homepage": "https://artfct.dev",
+  "repository": "https://github.com/artfct-dev/artfct-plugin",
+  "license": "MIT",
+  "keywords": [
+    "artifacts",
+    "search",
+    "team",
+    "reports",
+    "publishing"
+  ]
+}
