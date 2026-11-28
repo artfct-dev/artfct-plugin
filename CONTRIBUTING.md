@@ -17,6 +17,8 @@ mcp.json                            Agent Plugins MCP config (streamable-http)
 .claude-plugin/icon.png             Claude icon
 .mcp.json                           Claude MCP config (type: http)
 skills/<name>/SKILL.md              shared by both formats
+agents/artfct-librarian.md          Claude Code subagent (read-only library search)
+hooks/hooks.json                    Claude SessionStart hook (static note)
 assets/artfct-logo.svg              logo for the README
 README.md                           user-facing: install, what it does, what data it sends
 CONTRIBUTING.md                     these rules
@@ -36,7 +38,8 @@ Keep `.claude-plugin/` and `.mcp.json` where they are. Claude finds them only at
 - **Match spec versions.** The `$schema` in `plugin.json` and `mcp.json` name the same Agent Plugins version.
 - **Stay inside the package.** Every file the plugin uses lives in this repo. No symlinks out of it, and no `../` paths.
 - **Skills are flat.** Each skill is `skills/<name>/SKILL.md`, exactly one level down. Its frontmatter has a `name` equal to the directory name and a non-empty `description` ([Agent Skills spec](https://agentskills.io/specification)). Starters and references sit next to it in `assets/` and `references/`.
-- **No local runtime.** The plugin runs no commands and needs no Node, Python or binaries on the person's computer. That is why `artfct-init` is not here. The only MCP server is the hosted `https://artfct.dev/mcp`.
+- **No local runtime.** The plugin runs no scripts and needs no Node, Python or binaries on the person's computer. The one exception is the Claude `SessionStart` hook in `hooks/hooks.json`, which only prints a fixed note with `printf`: no network, no file reads, no script file. Keep it that way. That is why `artfct-init` is not here. The only MCP server is the hosted `https://artfct.dev/mcp`.
+- **Claude-only components.** `agents/` and `hooks/` are read by Claude Code and ignored by other clients. Plugin agents cannot set `hooks`, `mcpServers` or `permissionMode`. The librarian's `tools` list uses Claude's plugin tool names (`mcp__plugin_artfct_artfct__<tool>`); if the plugin name or the `.mcp.json` server key changes, update it. Keep the librarian read-only.
 - **MausBot loads it differently.** OpenMausBot desktop does not read `.claude-plugin/marketplace.json`; it registers the remote MCP server from `mcp.json` and imports the `skills/` folder. Keep the `mcp.json` URL and the `skills/<name>/SKILL.md` shape stable so that path keeps working, and read the installed version back from `version` in `plugin.json`.
 - **Skills defer to the server.** The `artfct-{publish,search,collaborate,data}` skills mirror the server's `get_guidance` topics word for word. The `onboard` skill only drives the server's onboarding steps, so the `host` values it names must be ones the server accepts. Change the server guidance first, then the skill here.
 

@@ -1,6 +1,6 @@
 ---
 name: artfct-publish
-description: "Use when the person asks to publish, share, or update a decision, announcement, report, or other team page: check save_to_artfct, search first to avoid duplicates, follow title and type rules, pass base_version on updates, and run one findability search after."
+description: "Use when you publish, share or update a decision, announcement, report or other page for the team with deploy_artifact, including when your own work product is worth keeping. Check the save_to_artfct preference, search first to avoid duplicates, follow the title and type rules, pass base_version on updates, and run one findability search afterwards."
 ---
 
 # Publishing to Artfct

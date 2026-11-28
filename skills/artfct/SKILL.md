@@ -1,6 +1,6 @@
 ---
 name: artfct
-description: "Use when the person asks to preview, share, or get a link to a decision, report, dashboard, or other page: this skill covers self-contained HTML and when to call deploy_artifact. Load artfct-publish before you publish, and artfct-search before you answer from the library."
+description: "Use when you are about to write or have just written self-contained HTML, a dashboard, chart, report, mockup or interactive demo that a person will want to view or share, or when they say show me, preview this, deploy this or send me a link. Publish it with deploy_artifact and give them the link instead of pasting a code block. Load artfct-publish before you publish."
 ---
 
 # artfct — Artifact Deployment Skill

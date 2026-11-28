@@ -14,6 +14,7 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 - **Publish.** When you ask, or when your choice says so, your AI publishes what it makes and gives you a link, instead of pasting raw code. With "ask first" it offers once and respects a no.
 - **Search.** Before research, a report or an analysis, your AI searches what the team already has and says which artifacts it used.
 - **Collaborate.** Your AI reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
+- **Claude Code extras.** An `artfct-librarian` agent your main agent can hand library searches to (read-only), and a short note at session start that reminds it to search Artfct before writing specs or decisions and to publish visual HTML to Artfct.
 - **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos and one-pagers, design handoffs and slide decks.
 
 ## Install
@@ -51,7 +52,7 @@ The plugin adds one remote MCP server, `https://artfct.dev/mcp`, and fourteen sk
 - **Templates:** `artfct-templates`, `artfct-kanban`, `artfct-team-wiki` and `artfct-announcements`
 - **Formats:** `artfct-context-post`, `artfct-team-doc`, `artfct-handoff` and `presentation`
 
-It runs no commands on your computer and installs nothing else.
+It installs nothing else. In Claude Code it adds one read-only agent and a session-start hook that only prints a fixed reminder; it reads no files and makes no network calls.
 
 ## Data
 
