@@ -1,9 +1,10 @@
 # Contributing to the Artfct plugin
 
-This repo is the Artfct plugin. The repo root is the package, and it loads in two formats:
+This repo is the Artfct plugin. The repo root is the package, and it loads in three formats:
 
 - **Agent Plugins 1.0.0** for Codex, Cursor, VS Code, GitHub Copilot, OpenClaw, Hermes and the other [compatible clients](https://agent-plugins.org/compatible-clients).
 - **The Claude plugin format** for Claude Code, the Claude app, Cowork and Grok Build, through the marketplace in `.claude-plugin/marketplace.json`.
+- **The Antigravity plugin format** for the Antigravity App, Antigravity CLI (`agy`), and IDE extensions, through `.antigravity-plugin/plugin.json` and `mcp_config.json`.
 
 This repo owns the skills. Edit them here, not in the Artfct app.
 
@@ -12,12 +13,16 @@ This repo owns the skills. Edit them here, not in the Artfct app.
 ```text
 plugin.json                         Agent Plugins manifest
 mcp.json                            Agent Plugins MCP config (streamable-http)
+.antigravity-plugin/plugin.json     Antigravity Marketplace manifest
+mcp_config.json                     Antigravity MCP config (remote HTTPS + OAuth)
 .claude-plugin/plugin.json          Claude manifest
 .claude-plugin/marketplace.json     Claude marketplace (source "./", this repo)
 .claude-plugin/icon.png             Claude icon
 .mcp.json                           Claude MCP config (type: http)
-skills/<name>/SKILL.md              shared by both formats
-assets/artfct-logo.svg              logo for the README
+skills/<name>/SKILL.md              shared across all formats
+agents/artfct-librarian.md          portable read-only subagent (Antigravity + Claude Code)
+rules/artfct.md                     Antigravity model-decision rule for search/publish grounding
+assets/artfct-logo.svg              1:1 padded logo (Marketplace icon + README)
 README.md                           user-facing: install, what it does, what data it sends
 CONTRIBUTING.md                     these rules
 LICENSE
@@ -31,7 +36,7 @@ Keep `.claude-plugin/` and `.mcp.json` where they are. Claude finds them only at
 
 ## Rules for every change
 
-- **Keep both manifests in step.** `version`, `description`, `author`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json` and `.claude-plugin/plugin.json`. The server URL matches in `mcp.json` and `.mcp.json`.
+- **Keep all three manifests in step.** `version`, `description`, `author`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. The server URL matches in `mcp.json`, `.mcp.json`, and `mcp_config.json`.
 - **Keep `plugin.json` closed.** Only fields from the [1.0.0 manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). Claude-only fields such as `displayName` and `privacyPolicyUrl` go only in `.claude-plugin/plugin.json`. Client-specific behavior goes under `extensions` with a reverse-domain key.
 - **Match spec versions.** The `$schema` in `plugin.json` and `mcp.json` name the same Agent Plugins version.
 - **Stay inside the package.** Every file the plugin uses lives in this repo. No symlinks out of it, and no `../` paths.
@@ -95,6 +100,18 @@ A conforming client enforces the list below on this package. It is the [client c
 ```sh
 # Claude format
 claude plugin validate .
+
+# Antigravity format (strict on everything except expected multi-tool files)
+agy plugin validate --json . | jq -e '
+  .manifest as $manifest |
+  [.findings[] | select(
+    .severity == "error" or (
+      .severity == "warning" and
+      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md") and
+      (.file != "plugin.json" or $manifest == "plugin.json")
+    )
+  )] | length == 0
+'
 
 # Agent Plugins format: both documents against the canonical 1.0.0 schemas
 npx -y ajv-cli@5 validate --spec=draft2020 --strict=false \

@@ -45,11 +45,12 @@ After that, ask for work as usual. Ask it to publish a report to Artfct, or ask 
 
 ## What it connects to
 
-The plugin adds one remote MCP server, `https://artfct.dev/mcp`, and fourteen skills:
+The plugin adds one remote MCP server, `https://artfct.dev/mcp`, fourteen skills, a read-only `artfct-librarian` subagent, and a library-grounding rule:
 
 - **Core:** `onboard`, `artfct`, `artfct-publish`, `artfct-search`, `artfct-collaborate` and `artfct-data`
 - **Templates:** `artfct-templates`, `artfct-kanban`, `artfct-team-wiki` and `artfct-announcements`
 - **Formats:** `artfct-context-post`, `artfct-team-doc`, `artfct-handoff` and `presentation`
+- **Agent & rule:** `artfct-librarian` (read-only library research subagent) and `rules/artfct.md` (prompts agents to check Artfct before planning or prioritizing)
 
 It runs no commands on your computer and installs nothing else.
 
