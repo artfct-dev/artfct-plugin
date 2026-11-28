@@ -16,5 +16,29 @@
     "team",
     "reports",
     "publishing"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/onboard/SKILL.md",
+      "hooks": [],
+      "interface": {
+        "displayName": "Artfct",
+        "shortDescription": "Your team’s artifact library",
+        "longDescription": "Find decisions, specs and reports your team already shared. Publish visual work to a shared Artfct workspace and return a link people can open. An Artfct account and workspace access are required for library operations.",
+        "developerName": "Artfct",
+        "category": "Productivity",
+        "websiteURL": "https://artfct.dev/connect",
+        "supportURL": "https://artfct.dev/support",
+        "privacyPolicyURL": "https://artfct.dev/privacy",
+        "termsOfServiceURL": "https://artfct.dev/terms",
+        "logo": "./assets/artfct-logo.png",
+        "composerIcon": "./assets/artfct-logo.png",
+        "defaultPrompt": [
+          "Find the latest decision our team shared about a topic.",
+          "Check Artfct for existing work before drafting a spec.",
+          "Publish this report to my Artfct workspace."
+        ]
+      }
+    }
+  }
 }
