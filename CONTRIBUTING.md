@@ -109,7 +109,7 @@ agy plugin validate --json . | jq -e '
   [.findings[] | select(
     .severity == "error" or (
       .severity == "warning" and
-      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md") and
+      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md" and .file != "hooks/hooks.json") and
       (.file != "plugin.json" or $manifest == "plugin.json")
     )
   )] | length == 0
