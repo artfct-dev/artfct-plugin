@@ -53,7 +53,7 @@ The plugin adds one remote MCP server, `https://artfct.dev/mcp`, fourteen skills
 - **Formats:** `artfct-context-post`, `artfct-team-doc`, `artfct-handoff` and `presentation`
 - **Agent & rule:** `artfct-librarian` (read-only library research subagent) and `rules/artfct.md` (prompts agents to check Artfct before planning or prioritizing)
 
-It installs nothing else. In Claude Code it adds one read-only agent and a session-start hook that only prints a fixed reminder; it reads no files and makes no network calls.
+It installs nothing else. In Claude Code, a session-start hook only prints a fixed reminder; it reads no files and makes no network calls.
 
 ## Data
 
