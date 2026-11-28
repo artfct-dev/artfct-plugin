@@ -135,3 +135,19 @@ Then install from this checkout in at least one Agent Plugins client (Codex CLI 
 1. Bump `version` in both manifests.
 2. Update the skill list in `README.md` if skills were added or removed.
 3. Merge to `main` and tag `vX.Y.Z`. The Claude marketplace reads `main`. Update any other listings that pin a version.
+
+## OpenAI directory
+
+Build a dedicated upload from the shared release tree with
+`python3 scripts/package-openai.py /tmp/artfct-openai.zip`. The output path
+must not already exist. The archive includes the shared skills and OpenAI
+listing metadata. The OpenAI upload uses `https://artfct.dev/mcp/chatgpt` and
+the **With MCP** submission flow. Repository installs use the existing
+`/mcp` configuration.
+
+After the RUB-643 server is deployed, connect and scan it in the submission
+portal, then test on a fresh install. Check Settings **Connect**, in-chat
+**Sign me in to Artfct**, a draft-spec request that finds a prior decision, and
+a visual publish request under the user's save preference.
+
+See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).

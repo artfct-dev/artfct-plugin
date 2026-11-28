@@ -19,7 +19,7 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 
 ## Install
 
-Every client installs from this repository, `artfct-dev/artfct-plugin`.
+For repository installs, use `artfct-dev/artfct-plugin`. The OpenAI directory build is prepared separately through the submission portal.
 
 | Client | How |
 |---|---|
@@ -43,6 +43,14 @@ Then:
 2. Ask your AI to **set up Artfct**. It confirms which workspace you are connected to, so you can check it is your team's, and asks how you want it to save what it makes.
 
 After that, ask for work as usual. Ask it to publish a report to Artfct, or ask what the team already made on a topic.
+
+### Optional Codex librarian
+
+Copy [the Codex role](integrations/codex/artfct-librarian.toml) to
+`.codex/agents/` for a project or `~/.codex/agents/` for your account. With
+Artfct connected in the parent session, ask Codex to delegate library
+research to `artfct-librarian`. The role is instructed to use read tools and
+inherits its parent’s Artfct access.
 
 ## What it connects to
 
