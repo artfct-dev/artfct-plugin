@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: "Use when the person asks to set up Artfct, get started, finish set-up, or run /artfct:onboard: check the connection, follow the server's steps for this app, and pick up where an earlier set-up stopped, with their consent."
+description: "Use when the person asks to sign in to Artfct, connect Artfct, set it up, finish set-up, or run /artfct:onboard: check the connection, follow the server's steps for this app, and pick up where an earlier set-up stopped, with their consent."
 ---
 
 # Setting up Artfct

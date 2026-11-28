@@ -21,6 +21,7 @@ mcp_config.json                     Antigravity MCP config (remote HTTPS + OAuth
 .mcp.json                           Claude MCP config (type: http)
 skills/<name>/SKILL.md              shared across all formats
 agents/artfct-librarian.md          portable read-only subagent (Antigravity + Claude Code)
+hooks/hooks.json                    Claude SessionStart hook (static note)
 rules/artfct.md                     Antigravity model-decision rule for search/publish grounding
 assets/artfct-logo.svg              1:1 padded logo (Marketplace icon + README)
 README.md                           user-facing: install, what it does, what data it sends
@@ -41,7 +42,8 @@ Keep `.claude-plugin/` and `.mcp.json` where they are. Claude finds them only at
 - **Match spec versions.** The `$schema` in `plugin.json` and `mcp.json` name the same Agent Plugins version.
 - **Stay inside the package.** Every file the plugin uses lives in this repo. No symlinks out of it, and no `../` paths.
 - **Skills are flat.** Each skill is `skills/<name>/SKILL.md`, exactly one level down. Its frontmatter has a `name` equal to the directory name and a non-empty `description` ([Agent Skills spec](https://agentskills.io/specification)). Starters and references sit next to it in `assets/` and `references/`.
-- **No local runtime.** The plugin runs no commands and needs no Node, Python or binaries on the person's computer. That is why `artfct-init` is not here. The only MCP server is the hosted `https://artfct.dev/mcp`.
+- **No local runtime.** The plugin runs no scripts and needs no Node, Python or binaries on the person's computer. The one exception is the Claude `SessionStart` hook in `hooks/hooks.json`, which only prints a fixed note with `printf`: no network, no file reads, no script file. Keep it that way. That is why `artfct-init` is not here. The only MCP server is the hosted `https://artfct.dev/mcp`.
+- **Claude-only hook.** `hooks/` is read by Claude Code and ignored by other clients. `agents/artfct-librarian.md` is shared with Antigravity, so it sets no client-specific frontmatter. Claude plugin agents cannot set `hooks`, `mcpServers` or `permissionMode` anyway. The librarian is read-only by its instructions, not by a `tools` allowlist.
 - **MausBot loads it differently.** OpenMausBot desktop does not read `.claude-plugin/marketplace.json`; it registers the remote MCP server from `mcp.json` and imports the `skills/` folder. Keep the `mcp.json` URL and the `skills/<name>/SKILL.md` shape stable so that path keeps working, and read the installed version back from `version` in `plugin.json`.
 - **Skills defer to the server.** The `artfct-{publish,search,collaborate,data}` skills mirror the server's `get_guidance` topics word for word. The `onboard` skill only drives the server's onboarding steps, so the `host` values it names must be ones the server accepts. Change the server guidance first, then the skill here.
 
@@ -107,7 +109,7 @@ agy plugin validate --json . | jq -e '
   [.findings[] | select(
     .severity == "error" or (
       .severity == "warning" and
-      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md") and
+      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md" and .file != "hooks/hooks.json") and
       (.file != "plugin.json" or $manifest == "plugin.json")
     )
   )] | length == 0
@@ -133,3 +135,19 @@ Then install from this checkout in at least one Agent Plugins client (Codex CLI 
 1. Bump `version` in both manifests.
 2. Update the skill list in `README.md` if skills were added or removed.
 3. Merge to `main` and tag `vX.Y.Z`. The Claude marketplace reads `main`. Update any other listings that pin a version.
+
+## OpenAI directory
+
+Build a dedicated upload from the shared release tree with
+`python3 scripts/package-openai.py /tmp/artfct-openai.zip`. The output path
+must not already exist. The archive includes the shared skills and OpenAI
+listing metadata. The OpenAI upload uses `https://artfct.dev/mcp/chatgpt` and
+the **With MCP** submission flow. Repository installs use the existing
+`/mcp` configuration.
+
+After the RUB-643 server is deployed, connect and scan it in the submission
+portal, then test on a fresh install. Check Settings **Connect**, in-chat
+**Sign me in to Artfct**, a draft-spec request that finds a prior decision, and
+a visual publish request under the user's save preference.
+
+See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).

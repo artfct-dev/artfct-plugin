@@ -1,6 +1,6 @@
 ---
 name: artfct-search
-description: "Use when the person asks what the team agreed, a pricing decision, an announcement, or anything already in the library: search in their words, then read_artifact past the snippet, cite id and version, and say not found rather than guessing."
+description: "Use before you write a spec, plan, decision, report or analysis, and whenever the person asks what the team decided, agreed, wrote or built, such as a pricing decision, an announcement or an earlier report. Search the Artfct library first with search_artifacts so work is not duplicated, read past the snippet with read_artifact, cite id and version, and say not found rather than guessing."
 ---
 
 # Finding and reading from Artfct
