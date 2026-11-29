@@ -27,6 +27,12 @@ OUTPUT = ROOT / "claude-directory"
 KEEP_AS_IS = {".md", ".json", ".png"}
 DROPPED_MANIFEST_FIELDS = {"network"}
 LANGUAGES = {".js": "js", ".css": "css", ".html": "html", ".svg": "svg"}
+DIRECTORY_LINKS = {
+    "privacyPolicyUrl": "https://artfct.dev/privacy",
+    "supportUrl": "https://artfct.dev/support",
+    "documentationUrl": "https://artfct.dev/docs",
+    "termsOfServiceUrl": "https://artfct.dev/terms",
+}
 STARTER_NOTE = (
     "> **Starter files in this build.** Each starter file in `assets/` is stored as "
     "`<file>.md`, holding the file's exact contents in one code block. To use one, "
@@ -55,11 +61,11 @@ One remote MCP server, `https://artfct.dev/mcp`, with OAuth sign-in. You never p
 
 ## Data
 
-When you publish, Claude sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. Your save choice (always, ask first or never) is stored in your Artfct account. Nothing else leaves your computer. Privacy policy: https://artfct.dev/privacy
+When you publish, Claude sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. Your save choice (always, ask first or never) is stored in your Artfct account. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
 
 ## Support
 
-Email support@artfct.dev or see https://artfct.dev/support.
+Email support@artfct.dev, or see the [support page](https://artfct.dev/support).
 
 ## License
 
@@ -99,7 +105,7 @@ def build(output: Path) -> None:
     manifest = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
     for field in DROPPED_MANIFEST_FIELDS:
         manifest.pop(field, None)
-    manifest["privacyPolicyUrl"] = "https://artfct.dev/privacy"
+    manifest.update(DIRECTORY_LINKS)
     (output / ".claude-plugin/plugin.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

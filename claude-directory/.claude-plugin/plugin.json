@@ -17,5 +17,8 @@
     "reports",
     "publishing"
   ],
-  "privacyPolicyUrl": "https://artfct.dev/privacy"
+  "privacyPolicyUrl": "https://artfct.dev/privacy",
+  "supportUrl": "https://artfct.dev/support",
+  "documentationUrl": "https://artfct.dev/docs",
+  "termsOfServiceUrl": "https://artfct.dev/terms"
 }

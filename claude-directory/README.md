@@ -19,11 +19,11 @@ One remote MCP server, `https://artfct.dev/mcp`, with OAuth sign-in. You never p
 
 ## Data
 
-When you publish, Claude sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. Your save choice (always, ask first or never) is stored in your Artfct account. Nothing else leaves your computer. Privacy policy: https://artfct.dev/privacy
+When you publish, Claude sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. Your save choice (always, ask first or never) is stored in your Artfct account. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
 
 ## Support
 
-Email support@artfct.dev or see https://artfct.dev/support.
+Email support@artfct.dev, or see the [support page](https://artfct.dev/support).
 
 ## License
 
