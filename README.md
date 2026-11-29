@@ -76,6 +76,10 @@ The session-start hooks only print a fixed reminder. They make no network calls 
 
 When you publish, your AI sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. When you tell your AI how you want it to save what it makes (always, ask first or never), that choice is stored in your Artfct account, and a team admin can set a default for the team. Nothing else leaves your computer. The privacy policy is at https://artfct.dev/privacy.
 
+## Support
+
+Questions or problems: https://artfct.dev/support. To report a security issue, use the same page. Terms are at https://artfct.dev/terms.
+
 ## For contributors
 
 This repository is the plugin. The repo root is the package, in two formats that share one `skills/` folder: [Agent Plugins 1.0.0](https://agent-plugins.org/specification) (`plugin.json`, `mcp.json`) and the Claude plugin format (`.claude-plugin/`, `.mcp.json`). It is also the source of truth for the skills, so edit them here. They came over from the Artfct app with their history, so `git log --follow` reaches back past the move. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the package rules and the checks to run before a release.
