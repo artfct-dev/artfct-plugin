@@ -29,9 +29,6 @@ DROPPED_MANIFEST_FIELDS = {"network"}
 LANGUAGES = {".js": "js", ".css": "css", ".html": "html", ".svg": "svg"}
 DIRECTORY_LINKS = {
     "privacyPolicyUrl": "https://artfct.dev/privacy",
-    "supportUrl": "https://artfct.dev/support",
-    "documentationUrl": "https://artfct.dev/docs",
-    "termsOfServiceUrl": "https://artfct.dev/terms",
 }
 STARTER_NOTE = (
     "> **Starter files in this build.** Each starter file in `assets/` is stored as "
