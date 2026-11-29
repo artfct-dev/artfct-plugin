@@ -74,7 +74,7 @@ The session-start hooks only print a fixed reminder. They make no network calls 
 
 ## Data
 
-When you publish, your AI sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. When you tell your AI how you want it to save what it makes (always, ask first or never), that choice is stored in your Artfct account, and a team admin can set a default for the team. Nothing else leaves your computer. The privacy policy is at https://artfct.dev/privacy.
+When you publish, your AI sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. When you tell your AI how you want it to save what it makes (always, ask first or never), that choice is stored in your Artfct account, and a team admin can set a default for the team. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
 
 ## Support
 

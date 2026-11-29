@@ -39,7 +39,7 @@ Keep `.claude-plugin/` and `.mcp.json` where they are. Claude finds them only at
 ## Rules for every change
 
 - **Keep all three manifests in step.** `version`, `description`, `author`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. The server URL matches in `mcp.json`, `.mcp.json`, and `mcp_config.json`.
-- **Keep `plugin.json` closed.** Only fields from the [1.0.0 manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). Claude-only fields such as `displayName` and `privacyPolicyUrl` go only in `.claude-plugin/plugin.json`. Client-specific behavior goes under `extensions` with a reverse-domain key.
+- **Keep `plugin.json` closed.** Only fields from the [1.0.0 manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). Claude-only fields such as `displayName` go only in `.claude-plugin/plugin.json`. Client-specific behavior goes under `extensions` with a reverse-domain key.
 - **Match spec versions.** The `$schema` in `plugin.json` and `mcp.json` name the same Agent Plugins version.
 - **Stay inside the package.** Every file the plugin uses lives in this repo. No symlinks out of it, and no `../` paths.
 - **Skills are flat.** Each skill is `skills/<name>/SKILL.md`, exactly one level down. Its frontmatter has a `name` equal to the directory name and a non-empty `description` ([Agent Skills spec](https://agentskills.io/specification)). Starters and references sit next to it in `assets/` and `references/`.
