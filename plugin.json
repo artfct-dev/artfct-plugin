@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "artfct",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Publish what your AI makes to your team's Artfct library, and search what other agents already made. Connects to Artfct and teaches your AI when to publish, search and comment.",
   "author": {
     "name": "Artfct",
@@ -20,13 +20,21 @@
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/onboard/SKILL.md",
-      "hooks": [],
+      "hooks": "./hooks/codex.json",
       "interface": {
         "displayName": "Artfct",
-        "shortDescription": "Your team’s artifact library",
-        "longDescription": "Find decisions, specs and reports your team already shared. Publish visual work to a shared Artfct workspace and return a link people can open. An Artfct account and workspace access are required for library operations.",
+        "shortDescription": "Browse and publish team artifacts",
+        "longDescription": "Open your Artfct library in supported chats to browse your workspace and preview artifact text. Find decisions, specs, and reports with links to the originals. Publish dashboards, documents, and other work to your team’s workspace. Library access requires a connected Artfct account.",
         "developerName": "Artfct",
         "category": "Productivity",
+        "capabilities": [
+          "Browse the workspace library",
+          "Preview artifact text",
+          "Search team decisions and reports",
+          "Publish to Artfct"
+        ],
+        "brandColor": "#701A24",
+        "brandColorDark": "#D9808B",
         "websiteURL": "https://artfct.dev/connect",
         "supportURL": "https://artfct.dev/support",
         "privacyPolicyURL": "https://artfct.dev/privacy",
@@ -34,8 +42,8 @@
         "logo": "./assets/artfct-logo.png",
         "composerIcon": "./assets/artfct-logo.png",
         "defaultPrompt": [
-          "Find the latest decision our team shared about a topic.",
-          "Check Artfct for existing work before drafting a spec.",
+          "Open my Artfct library.",
+          "Find a team decision in Artfct and cite the source.",
           "Publish this report to my Artfct workspace."
         ]
       }
