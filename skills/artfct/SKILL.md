@@ -19,6 +19,8 @@ Call `deploy_artifact` when the output is:
 
 When the user says "show me", "preview this", "share this" or "make it shareable" — deploy with `deploy_artifact` and give them the link. Do not use a built-in artifact feature for that unless they ask for a built-in one by name.
 
+For an artifact that is already in Artfct, use `get_artifact` to show its card and share its existing link. Use `browse_library` when the user asks to open the workspace library.
+
 When the user did not ask you to publish it, follow their `save_to_artfct` preference instead (`always`, `ask` or `never`, from `get_connection`; treat an unreadable value as `ask`). The `artfct-publish` skill has the exact rules.
 
 ## Deploying

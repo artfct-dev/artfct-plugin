@@ -1,11 +1,17 @@
 ---
 name: artfct-search
-description: "Use before you write a spec, plan, decision, report or analysis, and whenever the person asks what the team decided, agreed, wrote or built, such as a pricing decision, an announcement or an earlier report. Search the Artfct library first with search_artifacts so work is not duplicated, read past the snippet with read_artifact, cite id and version, and say not found rather than guessing."
+description: "Use for Artfct library research, Librarian requests, and requests to open the library or show an existing artifact. Search for prior team work before writing a related spec, plan, decision or report. Read past snippets and cite artifact ids and versions."
 ---
 
 # Finding and reading from Artfct
 
-Follow these rules whenever you call `search_artifacts`, `read_artifact` or `get_artifact`.
+Follow these rules whenever you call `browse_library`, `search_artifacts`, `read_artifact` or `get_artifact`.
+
+## Choosing how to open Artfct
+
+- When the person asks to browse or open the library, call `browse_library`. If they cannot open the library view, offer to search in the conversation.
+- When the person asks to see an existing artifact, use `get_artifact` with its ID so compatible hosts can show its preview card. Include the Artfct link when available. Search for the ID first if needed.
+- When the person asks for the Artfct Librarian, delegate to the named role if the host has it available. Otherwise carry out the research below and return the same cited brief.
 
 ## Searching
 
@@ -16,7 +22,7 @@ Follow these rules whenever you call `search_artifacts`, `read_artifact` or `get
 ## Reading
 
 - A snippet is only a short excerpt. When it does not contain the answer, call `read_artifact` with the result's `id`, and page with `next_offset` until you have what you need.
-- `indexed_version` is the version the text came from. If `stale` is true, the artifact has a newer version than the text you read; say so.
+- `indexed_version` names the version the returned text came from. It identifies the live current version when the index lagged and the last indexed version otherwise. If `stale` is true, the artifact has a newer version than the text you read. Say so.
 
 ## Trust
 

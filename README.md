@@ -10,11 +10,13 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 
 ## What you get
 
+- **Browse the library.** Ask **Open my Artfct library** to search your workspace in an interactive panel on hosts that support MCP Apps. In supported desktop chats, you can also open the library from the sidebar or conversation panel. Preview an artifact’s text, add its reference to the chat, or open the full artifact in Artfct.
+- **Use Artfct in the composer.** On hosts with plugin item mentions, look up an Artfct artifact by title with `@`. On hosts with native plugin settings, change your save preference from the Artfct plugin details.
 - **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`). It checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never. Tell your AI any time to change it.
 - **Publish.** When you ask, or when your choice says so, your AI publishes what it makes and gives you a link, instead of pasting raw code. With "ask first" it offers once and respects a no.
 - **Search.** Before research, a report or an analysis, your AI searches what the team already has and says which artifacts it used.
 - **Collaborate.** Your AI reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
-- **Claude Code reminder.** A short note at session start reminds Claude to search Artfct before writing specs or decisions and to publish visual HTML to Artfct.
+- **Timely reminders.** Claude Code and manually installed Codex plugins can remind the agent at session start to look for prior team work and follow your Artfct save preference. Codex asks you to review and trust the hook before it runs.
 - **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos and one-pagers, design handoffs and slide decks.
 
 ## Install
@@ -44,24 +46,31 @@ Then:
 
 After that, ask for work as usual. Ask it to publish a report to Artfct, or ask what the team already made on a topic.
 
-### Optional Codex librarian
+### Research with the Artfct Librarian
 
-Copy [the Codex role](integrations/codex/artfct-librarian.toml) to
-`.codex/agents/` for a project or `~/.codex/agents/` for your account. With
-Artfct connected in the parent session, ask Codex to delegate library
-research to `artfct-librarian`. The role is instructed to use read tools and
-inherits its parent’s Artfct access.
+Ask **Have the Artfct Librarian find the current decision and cite its sources.**
+The Librarian searches your workspace, reads the promising artifacts and their
+comments, and returns a brief with titles, IDs, versions, and any conflicting decisions.
+
+| Host | Librarian setup |
+| --- | --- |
+| Claude Code | Bundled as `artfct:artfct-librarian`. |
+| Antigravity | Bundled as `artfct-librarian`. |
+| Codex | Copy [the role](integrations/codex/artfct-librarian.toml) to `.codex/agents/` for a project or `~/.codex/agents/` for your account. Connect Artfct in the parent session, then ask Codex to delegate to `artfct-librarian`. |
+| Other hosts | Ask the main agent to research the decision in Artfct and cite the artifact versions. |
+
+The Librarian’s instructions limit it to research. Its tool permissions depend
+on the host and the connected Artfct account.
 
 ## What it connects to
 
-The plugin adds one remote MCP server, `https://artfct.dev/mcp`, fourteen skills, a read-only `artfct-librarian` subagent, and a library-grounding rule:
+The plugin connects to one remote MCP server, `https://artfct.dev/mcp`, and includes fourteen skills. Claude Code and Antigravity also load the bundled Librarian, and Antigravity loads the library-grounding rule.
 
 - **Core:** `onboard`, `artfct`, `artfct-publish`, `artfct-search`, `artfct-collaborate` and `artfct-data`
 - **Templates:** `artfct-templates`, `artfct-kanban`, `artfct-team-wiki` and `artfct-announcements`
 - **Formats:** `artfct-context-post`, `artfct-team-doc`, `artfct-handoff` and `presentation`
-- **Agent & rule:** `artfct-librarian` (read-only library research subagent) and `rules/artfct.md` (prompts agents to check Artfct before planning or prioritizing)
 
-It installs nothing else. In Claude Code, a session-start hook only prints a fixed reminder; it reads no files and makes no network calls.
+The session-start hooks only print a fixed reminder. They make no network calls and read no files. The OpenAI directory package uses skills and MCP to guide agents.
 
 ## Data
 
