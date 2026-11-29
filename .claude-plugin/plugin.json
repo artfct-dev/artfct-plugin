@@ -8,7 +8,6 @@
     "url": "https://artfct.dev"
   },
   "homepage": "https://artfct.dev",
-  "privacyPolicyUrl": "https://artfct.dev/privacy",
   "repository": "https://github.com/artfct-dev/artfct-plugin",
   "license": "MIT",
   "keywords": ["artifacts", "search", "team", "reports", "publishing"],
