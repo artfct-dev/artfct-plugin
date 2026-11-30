@@ -28,6 +28,8 @@ assets/artfct-logo.svg              1:1 padded logo (Marketplace icon + README)
 README.md                           user-facing: install, what it does, what data it sends
 CONTRIBUTING.md                     these rules
 LICENSE
+scripts/build-claude-directory.py   builds claude-directory/ from the sources above
+claude-directory/                   Claude plugin directory build (generated; do not edit)
 ```
 
 The package sits at the repo root on purpose. Clients that install straight from a git URL, such as Hermes, look for `plugin.json` at the root of the repository. Codex, OpenClaw and Claude find the plugin through `.claude-plugin/marketplace.json`, whose `source` is `./`. Do not move the package into a subfolder.
@@ -35,6 +37,12 @@ The package sits at the repo root on purpose. Clients that install straight from
 Everything in the repo ships to users, because the repo is the package. Do not add `AGENTS.md`, `CLAUDE.md` or other files that agent clients load as instructions: a client that installs the plugin could read them as instructions for its user's project. Contributor notes go in this file.
 
 Keep `.claude-plugin/` and `.mcp.json` where they are. Claude finds them only at those paths. Moving them into a reverse-domain folder breaks the Claude install.
+
+## Claude plugin directory build
+
+The Claude plugin directory accepts only Markdown, text, JSON, YAML and images from unverified organizations, with no command hooks and only the manifest fields Claude Code reads. The repo root can't meet that and still serve the other marketplaces, so the directory gets its own folder, `claude-directory/`, which is what we submit. It holds the same skills and Librarian agent, the Claude manifest without `network`, and `.mcp.json`. Starter files that aren't Markdown, JSON or PNG are stored as `<file>.md` code blocks. It has no hooks, rules or scripts.
+
+Never edit `claude-directory/` by hand. After any change to the skills, agents, `.claude-plugin/plugin.json` or `.mcp.json`, run `python3 scripts/build-claude-directory.py` and commit the result. `python3 scripts/build-claude-directory.py --check` fails when the folder is out of date.
 
 ## Rules for every change
 
