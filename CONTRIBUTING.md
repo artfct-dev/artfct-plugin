@@ -168,3 +168,12 @@ the choice also appears in `get_connection`.
 Check the text and link fallback on a host without MCP Apps.
 
 See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
+
+## Releases
+
+Merging to `main` does not change the version by itself. To ship:
+
+1. Run **Prepare release** from the Actions tab and pick `patch`, `minor`, `major` or an exact version. It opens a `Release vX.Y.Z` PR that bumps `plugin.json`, `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json` and the `claude-directory/` build.
+2. Merge that PR. The **Release** workflow tags `vX.Y.Z` and publishes the GitHub Release with notes generated from the merged PRs.
+
+`scripts/version.py` does the bump locally too. The **Check** workflow fails a PR when manifests disagree or `claude-directory/` is stale.

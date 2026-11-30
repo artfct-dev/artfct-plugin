@@ -1,0 +1,31 @@
+name: Release
+
+# Every merge to main: if the manifest version has no tag yet, tag it and
+# publish a GitHub Release with notes generated from the merged PRs.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify manifests
+        run: |
+          python3 scripts/version.py --check
+          python3 scripts/build-claude-directory.py --check
+      - name: Tag and publish
+        run: |
+          version="$(python3 scripts/version.py --print)"
+          if gh release view "v${version}" >/dev/null 2>&1; then
+            echo "v${version} is already released."
+          else
+            gh release create "v${version}" --target "$GITHUB_SHA" --title "v${version}" --generate-notes --latest
+          fi
