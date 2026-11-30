@@ -25,7 +25,11 @@ jobs:
         run: |
           version="$(python3 scripts/version.py --print)"
           if gh release view "v${version}" >/dev/null 2>&1; then
-            echo "v${version} is already released."
+            if [ "$(gh release view "v${version}" --json isDraft --jq .isDraft)" = "true" ]; then
+              gh release edit "v${version}" --draft=false --latest
+            else
+              echo "v${version} is already released."
+            fi
           else
             gh release create "v${version}" --target "$GITHUB_SHA" --title "v${version}" --generate-notes --latest
           fi
