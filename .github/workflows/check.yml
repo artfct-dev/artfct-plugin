@@ -10,11 +10,53 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  versions:
+    name: Manifest versions agree
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Manifest versions agree
-        run: python3 scripts/version.py --check
-      - name: claude-directory is up to date
-        run: python3 scripts/build-claude-directory.py --check
+      - run: python3 scripts/version.py --check
+
+  directory-build:
+    name: claude-directory is in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build-claude-directory.py --check
+
+  repo-rules:
+    name: Manifests, front matter, directory rules, links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install pyyaml
+      - run: python3 scripts/check-repo.py
+
+  validate:
+    name: claude plugin validate (${{ matrix.path }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [".", "claude-directory"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate "${{ matrix.path }}" --profile directory --strict
+      - if: matrix.path == '.'
+        run: claude plugin validate .claude-plugin/marketplace.json --strict
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz gitleaks
+      - run: ./gitleaks git --redact --verbose
