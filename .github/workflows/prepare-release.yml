@@ -1,0 +1,45 @@
+name: Prepare release
+
+# Run this from the Actions tab to open a release PR that bumps every manifest
+# and rebuilds claude-directory/. Merging that PR publishes the release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: patch, minor, major, or an exact version such as 1.5.0
+        required: true
+        default: patch
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Bump version and rebuild
+        id: bump
+        run: echo "version=$(python3 scripts/version.py '${{ inputs.bump }}')" >> "$GITHUB_OUTPUT"
+      - name: Open release PR
+        run: |
+          version="${{ steps.bump.outputs.version }}"
+          branch="release/v${version}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Release v${version}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Release v${version}" \
+            --body "Bumps every manifest to ${version} and rebuilds claude-directory/. Merging this PR tags v${version} and publishes the GitHub Release with notes generated from the merged PRs."
+          # PRs opened with the workflow token do not trigger checks on their own.
+          gh workflow run check.yml --ref "$branch"
