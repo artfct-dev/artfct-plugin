@@ -29,29 +29,7 @@ DIRECTORY = ROOT / "claude-directory"
 # Vendored from https://github.com/cursor/plugins/blob/cdc384e8db8b16cd19717e2d12ed5597c10eaeeb/schemas/plugin.schema.json
 CURSOR_SCHEMA = ROOT / "scripts/vendor/cursor-plugin.schema.json"
 CURSOR_MANIFEST = ROOT / ".cursor-plugin/plugin.json"
-CURSOR_HOOK_EVENTS = {
-    "sessionStart",
-    "sessionEnd",
-    "preToolUse",
-    "postToolUse",
-    "postToolUseFailure",
-    "subagentStart",
-    "subagentStop",
-    "beforeShellExecution",
-    "afterShellExecution",
-    "beforeMCPExecution",
-    "afterMCPExecution",
-    "beforeReadFile",
-    "afterFileEdit",
-    "beforeSubmitPrompt",
-    "preCompact",
-    "stop",
-    "afterAgentResponse",
-    "afterAgentThought",
-    "beforeTabFileRead",
-    "afterTabFileEdit",
-    "workspaceOpen",
-}
+CURSOR_MCP = ROOT / "integrations/cursor/mcp.json"
 CURSOR_NAME_PATTERN = re.compile(r"^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$")
 errors: list[str] = []
 
@@ -82,7 +60,7 @@ def check_manifests() -> None:
             "logo",
             "rules",
             "agents",
-            "hooks",
+            "mcpServers",
         ],
         ".claude-plugin/marketplace.json": ["name", "owner", "plugins"],
         "claude-directory/.claude-plugin/plugin.json": ["name", "version", "description"],
@@ -99,11 +77,12 @@ def check_manifests() -> None:
         "mcp_config.json",
         "hooks/hooks.json",
         "hooks/codex.json",
-        "integrations/cursor/hooks.json",
         "integrations/cursor/mcp.json",
     ):
         if (ROOT / name).exists():
             load_json(ROOT / name)
+    if (ROOT / "integrations/cursor/hooks.json").exists():
+        fail("integrations/cursor/hooks.json must not exist (Cursor hook Windows path unconfirmed)")
     marketplace = load_json(ROOT / ".claude-plugin/marketplace.json")
     if isinstance(marketplace, dict):
         for plugin in marketplace.get("plugins", []):
@@ -245,7 +224,10 @@ def check_cursor_package() -> None:
     if isinstance(author, dict) and "url" in author:
         fail(".cursor-plugin/plugin.json: author.url is not allowed by the Cursor schema")
 
-    for field in ("logo", "rules", "agents", "hooks", "skills", "commands", "mcpServers"):
+    if "hooks" in manifest:
+        fail(".cursor-plugin/plugin.json: hooks field is not allowed until a Cursor-documented Windows-safe hook is proven")
+
+    for field in ("logo", "rules", "agents", "skills", "commands", "mcpServers"):
         for value in extract_path_values(manifest.get(field)):
             if not is_safe_relative_path(value):
                 fail(f".cursor-plugin/plugin.json: {field} path '{value}' must be relative with no '..'")
@@ -300,30 +282,21 @@ def check_cursor_package() -> None:
             if not data.get(field):
                 fail(f"{skill.relative_to(ROOT)}: front matter needs '{field}'")
 
-    hooks_path = ROOT / "integrations/cursor/hooks.json"
-    hooks = load_json(hooks_path)
-    if isinstance(hooks, dict):
-        hook_map = hooks.get("hooks", hooks)
-        if not isinstance(hook_map, dict):
-            fail("integrations/cursor/hooks.json: expected a hooks object")
+    mcp = load_json(CURSOR_MCP)
+    if isinstance(mcp, dict):
+        servers = mcp.get("mcpServers")
+        if not isinstance(servers, dict) or "artfct" not in servers:
+            fail("integrations/cursor/mcp.json: expected mcpServers.artfct")
         else:
-            for event, entries in hook_map.items():
-                if event not in CURSOR_HOOK_EVENTS:
-                    fail(f"integrations/cursor/hooks.json: undocumented hook event '{event}'")
-                if not isinstance(entries, list):
-                    fail(f"integrations/cursor/hooks.json: '{event}' must be an array")
-                    continue
-                for index, entry in enumerate(entries):
-                    if not isinstance(entry, dict) or not isinstance(entry.get("command"), str) or not entry["command"].strip():
-                        fail(f"integrations/cursor/hooks.json: {event}[{index}] needs a non-empty command")
-                        continue
-                    if "node -e" in entry["command"] or entry["command"].strip().startswith("node "):
-                        fail(
-                            f"integrations/cursor/hooks.json: {event}[{index}] must not depend on Node on PATH"
-                        )
-                    windows = entry.get("commandWindows")
-                    if windows is not None and (not isinstance(windows, str) or not windows.strip()):
-                        fail(f"integrations/cursor/hooks.json: {event}[{index}].commandWindows must be a non-empty string when set")
+            server = servers["artfct"]
+            if not isinstance(server, dict):
+                fail("integrations/cursor/mcp.json: artfct server must be an object")
+            elif server.get("url") != "https://artfct.dev/mcp":
+                fail("integrations/cursor/mcp.json: artfct.url must be https://artfct.dev/mcp")
+            elif "type" in server:
+                fail("integrations/cursor/mcp.json: omit type for Cursor remote MCP (url-only per Cursor docs)")
+            elif set(server) - {"url", "headers", "auth"}:
+                fail(f"integrations/cursor/mcp.json: unexpected fields {sorted(set(server) - {'url', 'headers', 'auth'})}")
 
 
 def check_openai_zip_excludes_cursor() -> None:

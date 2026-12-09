@@ -20,6 +20,5 @@
   "logo": "assets/artfct-logo.png",
   "rules": "./integrations/cursor/rules/",
   "agents": "./integrations/cursor/agents/",
-  "hooks": "./integrations/cursor/hooks.json",
   "mcpServers": "./integrations/cursor/mcp.json"
 }
