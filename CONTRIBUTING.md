@@ -1,8 +1,9 @@
 # Contributing to the Artfct plugin
 
-This repo is the Artfct plugin. The repo root is the package, and it loads in three formats:
+This repo is the Artfct plugin. The repo root is the package, and it loads in four formats:
 
-- **Agent Plugins 1.0.0** for Codex, Cursor, VS Code, GitHub Copilot, OpenClaw, Hermes and the other [compatible clients](https://agent-plugins.org/compatible-clients).
+- **Agent Plugins 1.0.0** for Codex, VS Code, GitHub Copilot, OpenClaw, Hermes and the other [compatible clients](https://agent-plugins.org/compatible-clients).
+- **The Cursor plugin format** for Cursor (and Grok Build when it loads `.cursor-plugin/`), through `.cursor-plugin/plugin.json` with Cursor-specific rules, agents and MCP config under `integrations/cursor/`.
 - **The Claude plugin format** for Claude Code, the Claude app, Cowork and Grok Build, through the marketplace in `.claude-plugin/marketplace.json`.
 - **The Antigravity plugin format** for the Antigravity App, Antigravity CLI (`agy`), and IDE extensions, through `.antigravity-plugin/plugin.json` and `mcp_config.json`.
 
@@ -13,6 +14,10 @@ This repo owns the skills. Edit them here, not in the Artfct app.
 ```text
 plugin.json                         Agent Plugins manifest
 mcp.json                            Agent Plugins MCP config (streamable-http)
+.cursor-plugin/plugin.json          Cursor plugin manifest (closed schema; no author.url)
+integrations/cursor/mcp.json        Cursor remote MCP config (url only, per Cursor docs)
+integrations/cursor/rules/          Cursor .mdc grounding rule (alwaysApply: false)
+integrations/cursor/agents/         Cursor Librarian (shared body + documented readonly: true)
 .antigravity-plugin/plugin.json     Antigravity Marketplace manifest
 mcp_config.json                     Antigravity MCP config (remote HTTPS + OAuth)
 .claude-plugin/plugin.json          Claude manifest
@@ -24,10 +29,12 @@ agents/artfct-librarian.md          portable read-only subagent (Antigravity + C
 hooks/hooks.json                    Claude SessionStart hook
 hooks/codex.json                    Codex SessionStart hook
 rules/artfct.md                     Antigravity model-decision rule for search/publish grounding
+assets/artfct-logo.png              512×512 padded logo (Cursor + Codex)
 assets/artfct-logo.svg              1:1 padded logo (Marketplace icon + README)
 README.md                           user-facing: install, what it does, what data it sends
 CONTRIBUTING.md                     these rules
 LICENSE
+scripts/vendor/cursor-plugin.schema.json  vendored Cursor manifest schema (pinned commit)
 scripts/build-claude-directory.py   builds claude-directory/ from the sources above
 claude-directory/                   Claude plugin directory build (generated; do not edit)
 ```
@@ -46,13 +53,15 @@ Never edit `claude-directory/` by hand. After any change to the skills, agents, 
 
 ## Rules for every change
 
-- **Keep all three manifests in step.** `version`, `description`, `author`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`. The server URL matches in `mcp.json`, `.mcp.json`, and `mcp_config.json`.
-- **Keep `plugin.json` closed.** Only fields from the [1.0.0 manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). Claude-only fields such as `displayName` go only in `.claude-plugin/plugin.json`. Client-specific behavior goes under `extensions` with a reverse-domain key.
+- **Keep all four manifests in step.** `version`, `description`, `homepage`, `repository`, `license` and `keywords` match in `plugin.json`, `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, and `.cursor-plugin/plugin.json`. The Cursor manifest also needs `displayName`, `publisher`, `logo`, and explicit `rules` / `agents` / `mcpServers` paths. Its `author` block may only have `name` (and optional `email`) — never `url`. Do not add a Cursor `hooks` field or `integrations/cursor/hooks.json` unless Cursor documents a Windows-safe command and you have proven it. The server URL matches in `mcp.json`, `.mcp.json`, `mcp_config.json`, and `integrations/cursor/mcp.json`.
+- **Keep `plugin.json` closed.** Only fields from the [1.0.0 manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). Claude-only fields such as `displayName` go only in `.claude-plugin/plugin.json`. Cursor-only fields stay in `.cursor-plugin/plugin.json`. Client-specific behavior for Agent Plugins goes under `extensions` with a reverse-domain key.
+- **Keep Cursor paths explicit.** Point `.cursor-plugin/plugin.json` `rules` and `agents` at `integrations/cursor/` so Cursor does not load Antigravity-format `rules/artfct.md` by default folder discovery. Point `mcpServers` at `integrations/cursor/mcp.json` (remote `url` only). Keep `.cursor-plugin/` and `integrations/cursor/` out of `claude-directory/` and the OpenAI ZIP. The Cursor Librarian keeps the shared agent body and may set documented `readonly: true` (file edits and state-changing shell only); `scripts/check-repo.py` asserts the bodies match.
+- **Cursor rules.** The grounding rule uses `description` and `alwaysApply: false` (available on request). The rule text still says to stay quiet on pure local edits.
 - **Match spec versions.** The `$schema` in `plugin.json` and `mcp.json` name the same Agent Plugins version.
 - **Stay inside the package.** Every file the plugin uses lives in this repo. No symlinks out of it, and no `../` paths.
 - **Skills are flat.** Each skill is `skills/<name>/SKILL.md`, exactly one level down. Its frontmatter has a `name` equal to the directory name and a non-empty `description` ([Agent Skills spec](https://agentskills.io/specification)). Starters and references sit next to it in `assets/` and `references/`.
 - **No local runtime.** The plugin needs no Node, Python, or installed runtime. The Claude and Codex `SessionStart` hooks print fixed notes using shell built-ins. They make no network calls and read no files. The only MCP server is the hosted `https://artfct.dev/mcp`.
-- **Host-specific hooks and agents.** Claude Code discovers `hooks/hooks.json`. The portable OpenAI extension explicitly points Codex at `hooks/codex.json`. Codex runs it after the user trusts it. The OpenAI directory ZIP omits both hook files and the manifest reference. `agents/artfct-librarian.md` is shared with Antigravity and uses the common frontmatter. Its read-only instructions are behavioral.
+- **Host-specific hooks and agents.** Claude Code discovers `hooks/hooks.json`. The portable OpenAI extension explicitly points Codex at `hooks/codex.json`. Codex runs it after the user trusts it. The OpenAI directory ZIP omits both hook files and the manifest reference. `agents/artfct-librarian.md` is shared with Antigravity and uses the common frontmatter; Cursor uses a copy under `integrations/cursor/agents/` that may set documented `readonly: true`. Its read-only instructions are behavioral.
 - **MausBot loads it differently.** OpenMausBot desktop does not read `.claude-plugin/marketplace.json`; it registers the remote MCP server from `mcp.json` and imports the `skills/` folder. Keep the `mcp.json` URL and the `skills/<name>/SKILL.md` shape stable so that path keeps working, and read the installed version back from `version` in `plugin.json`.
 - **Skills defer to the server.** The `artfct-{publish,search,collaborate,data}` skills mirror the server's `get_guidance` topics word for word. The `onboard` skill only drives the server's onboarding steps, so the `host` values it names must be ones the server accepts. Change the server guidance first, then the skill here.
 
@@ -130,6 +139,11 @@ npx -y ajv-cli@5 validate --spec=draft2020 --strict=false \
 npx -y ajv-cli@5 validate --spec=draft2020 --strict=false \
   -s <(curl -s https://agent-plugins.org/schemas/1.0.0/mcp.schema.json) -d mcp.json
 
+# Cursor format: covered by scripts/check-repo.py against the vendored schema
+python3 -m pip install pyyaml jsonschema
+python3 scripts/version.py --check
+python3 scripts/check-repo.py
+
 # Skills: name matches the directory, description is present
 for f in skills/*/SKILL.md; do
   d=$(basename "$(dirname "$f")")
@@ -141,7 +155,7 @@ Then install from this checkout in at least one Agent Plugins client (Codex CLI 
 
 ## Releasing
 
-1. Bump `version` in all three manifests.
+1. Bump `version` in all four manifests (`scripts/version.py` covers them).
 2. Update the skill list in `README.md` if skills were added or removed.
 3. Merge to `main` and tag `vX.Y.Z`. The Claude marketplace reads `main`. Update any other listings that pin a version.
 
@@ -173,7 +187,7 @@ See the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/s
 
 Merging to `main` does not change the version by itself. To ship:
 
-1. Run **Prepare release** from the Actions tab and pick `patch`, `minor`, `major` or an exact version. It opens a `Release vX.Y.Z` PR that bumps `plugin.json`, `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json` and the `claude-directory/` build.
+1. Run **Prepare release** from the Actions tab and pick `patch`, `minor`, `major` or an exact version. It opens a `Release vX.Y.Z` PR that bumps `plugin.json`, `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `.cursor-plugin/plugin.json` and the `claude-directory/` build.
 2. Merge that PR. The **Release** workflow tags `vX.Y.Z` and publishes the GitHub Release with notes generated from the merged PRs.
 
 `scripts/version.py` does the bump locally too. The **Check** workflow fails a PR when manifests disagree or `claude-directory/` is stale.

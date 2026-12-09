@@ -12,7 +12,7 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 
 - **Browse the library.** Ask **Open my Artfct library** to search your workspace in an interactive panel on hosts that support MCP Apps. In supported desktop chats, you can also open the library from the sidebar or conversation panel. Preview an artifact’s text, add its reference to the chat, or open the full artifact in Artfct.
 - **Use Artfct in the composer.** On hosts with plugin item mentions, look up an Artfct artifact by title with `@`. On hosts with native plugin settings, change your save preference from the Artfct plugin details.
-- **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`). It checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never. Tell your AI any time to change it.
+- **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`; in Cursor, run `/onboard`). It checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never. Tell your AI any time to change it.
 - **Publish.** When you ask, or when your choice says so, your AI publishes what it makes and gives you a link, instead of pasting raw code. With "ask first" it offers once and respects a no.
 - **Search.** Before research, a report or an analysis, your AI searches what the team already has and says which artifacts it used.
 - **Collaborate.** Your AI reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
@@ -32,7 +32,7 @@ For repository installs, use `artfct-dev/artfct-plugin`. The OpenAI directory bu
 | Hermes Agent | `hermes plugins install artfct-dev/artfct-plugin`, then `hermes plugins enable artfct` |
 | VS Code | Run **Chat: Install Plugin from Source** and enter `https://github.com/artfct-dev/artfct-plugin` |
 | Devin CLI | `devin plugins install artfct-dev/artfct-plugin` |
-| Cursor | Teams and Enterprise: **Dashboard > Plugins & MCPs > Add Marketplace > Import from Repo**, enter `https://github.com/artfct-dev/artfct-plugin`, then install it from **Customize**. |
+| Cursor | Copy the plugin into `~/.cursor/plugins/local/artfct`, reload the window, then open **Customize** to confirm components. MCP tools only: [install deeplink](cursor://anysphere.cursor-deeplink/mcp/install?name=artfct&config=eyJ1cmwiOiJodHRwczovL2FydGZjdC5kZXYvbWNwIn0=) (tools without the rule or Librarian). Hosted Cloud Agents load only plugins installed for the account or team. |
 | Antigravity | `agy plugin install https://github.com/artfct-dev/artfct-plugin` |
 | Kiro | **Powers > Add Custom Power > Import power from a repository URL**, then enter `https://github.com/artfct-dev/artfct-plugin` |
 | Grok Build | Reads the same marketplace as Claude Code. |
@@ -55,6 +55,7 @@ comments, and returns a brief with titles, IDs, versions, and any conflicting de
 | Host | Librarian setup |
 | --- | --- |
 | Claude Code | Bundled as `artfct:artfct-librarian`. |
+| Cursor | Bundled as `artfct-librarian`. |
 | Antigravity | Bundled as `artfct-librarian`. |
 | Codex | Copy [the role](integrations/codex/artfct-librarian.toml) to `.codex/agents/` for a project or `~/.codex/agents/` for your account. Connect Artfct in the parent session, then ask Codex to delegate to `artfct-librarian`. |
 | Other hosts | Ask the main agent to research the decision in Artfct and cite the artifact versions. |
@@ -64,7 +65,7 @@ on the host and the connected Artfct account.
 
 ## What it connects to
 
-The plugin connects to one remote MCP server, `https://artfct.dev/mcp`, and includes fourteen skills. Claude Code and Antigravity also load the bundled Librarian, and Antigravity loads the library-grounding rule.
+The plugin connects to one remote MCP server, `https://artfct.dev/mcp`, and includes fourteen skills. Claude Code, Cursor and Antigravity also load the bundled Librarian. Cursor and Antigravity load the library-grounding rule.
 
 - **Core:** `onboard`, `artfct`, `artfct-publish`, `artfct-search`, `artfct-collaborate` and `artfct-data`
 - **Templates:** `artfct-templates`, `artfct-kanban`, `artfct-team-wiki` and `artfct-announcements`

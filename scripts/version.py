@@ -16,6 +16,7 @@ MANIFESTS = [
     "plugin.json",
     ".claude-plugin/plugin.json",
     ".antigravity-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
 ]
 VERSION_LINE = re.compile(r'^(\s*"version":\s*")(\d+\.\d+\.\d+)(")', re.MULTILINE)
 
