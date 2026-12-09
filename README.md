@@ -12,7 +12,7 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 
 - **Browse the library.** Ask **Open my Artfct library** to search your workspace in an interactive panel on hosts that support MCP Apps. In supported desktop chats, you can also open the library from the sidebar or conversation panel. Preview an artifact’s text, add its reference to the chat, or open the full artifact in Artfct.
 - **Use Artfct in the composer.** On hosts with plugin item mentions, look up an Artfct artifact by title with `@`. On hosts with native plugin settings, change your save preference from the Artfct plugin details.
-- **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`; in Cursor, run `/onboard`). It checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never. Tell your AI any time to change it.
+- **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`; in Cursor, ask it to set up Artfct or use the `onboard` skill). It checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never. Tell your AI any time to change it.
 - **Publish.** When you ask, or when your choice says so, your AI publishes what it makes and gives you a link, instead of pasting raw code. With "ask first" it offers once and respects a no.
 - **Search.** Before research, a report or an analysis, your AI searches what the team already has and says which artifacts it used.
 - **Collaborate.** Your AI reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
@@ -32,7 +32,7 @@ For repository installs, use `artfct-dev/artfct-plugin`. The OpenAI directory bu
 | Hermes Agent | `hermes plugins install artfct-dev/artfct-plugin`, then `hermes plugins enable artfct` |
 | VS Code | Run **Chat: Install Plugin from Source** and enter `https://github.com/artfct-dev/artfct-plugin` |
 | Devin CLI | `devin plugins install artfct-dev/artfct-plugin` |
-| Cursor | Install the Cursor plugin from **Customize** after importing the marketplace (Teams and Enterprise: **Dashboard > Plugins & MCPs > Add Marketplace > Import from Repo**, enter `https://github.com/artfct-dev/artfct-plugin`). Local test: copy or symlink this repo to `~/.cursor/plugins/local/artfct` and reload. Marketplace listing ships in a follow-up ([RUB-639](https://linear.app/rubyapps/issue/RUB-639)). Individual plans can add the MCP tools only with [this deeplink](cursor://anysphere.cursor-deeplink/mcp/install?name=artfct&config=eyJ1cmwiOiJodHRwczovL2FydGZjdC5kZXYvbWNwIn0=) (tools only — no rule, hook, or Librarian). Cloud agents need the plugin installed for the account or team, plus a one-time Artfct sign-in in that cloud environment. |
+| Cursor | Local test (full package): copy or symlink this repo to `~/.cursor/plugins/local/artfct` and reload, then install from **Customize**. Teams and Enterprise can also try **Dashboard > Plugins & MCPs > Add Marketplace > Import from Repo** with `https://github.com/artfct-dev/artfct-plugin` — this repo has no `.cursor-plugin/marketplace.json` yet, so whether that import exposes the Cursor rule, hook and Librarian (vs Agent Plugins skills + MCP only) is unverified until the Marketplace listing in [RUB-639](https://linear.app/rubyapps/issue/RUB-639). Individual plans can add the MCP tools only with [this deeplink](cursor://anysphere.cursor-deeplink/mcp/install?name=artfct&config=eyJ1cmwiOiJodHRwczovL2FydGZjdC5kZXYvbWNwIn0=) (tools only — no rule, hook, or Librarian). Cloud agents need the plugin installed for the account or team, plus a one-time Artfct sign-in in that cloud environment. |
 | Antigravity | `agy plugin install https://github.com/artfct-dev/artfct-plugin` |
 | Kiro | **Powers > Add Custom Power > Import power from a repository URL**, then enter `https://github.com/artfct-dev/artfct-plugin` |
 | Grok Build | Reads the same marketplace as Claude Code. |
@@ -72,12 +72,6 @@ The plugin connects to one remote MCP server, `https://artfct.dev/mcp`, and incl
 - **Formats:** `artfct-context-post`, `artfct-team-doc`, `artfct-handoff` and `presentation`
 
 The session-start hooks only print a fixed reminder. They make no network calls and read no files. The OpenAI directory package uses skills and MCP to guide agents.
-
-<p align="center">
-  <a href="https://artfct.dev/a/iq97u13inhun1"><img src="assets/artfct-logo.png" alt="Artfct logo used by the Cursor plugin card" width="128" height="128"></a>
-</p>
-
-<p align="center"><em>Artfct logo (512×512) for the Cursor plugin card. Rendered proof: <a href="https://artfct.dev/a/iq97u13inhun1">Cursor plugin logo</a>. Package/CI proof: <a href="https://artfct.dev/a/t0kscsi15sf04">RUB-669 Cursor plugin proof</a>.</em></p>
 
 ## Data
 

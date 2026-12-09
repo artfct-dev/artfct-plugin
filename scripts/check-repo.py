@@ -307,9 +307,23 @@ def check_cursor_package() -> None:
         if not isinstance(hook_map, dict):
             fail("integrations/cursor/hooks.json: expected a hooks object")
         else:
-            for event in hook_map:
+            for event, entries in hook_map.items():
                 if event not in CURSOR_HOOK_EVENTS:
                     fail(f"integrations/cursor/hooks.json: undocumented hook event '{event}'")
+                if not isinstance(entries, list):
+                    fail(f"integrations/cursor/hooks.json: '{event}' must be an array")
+                    continue
+                for index, entry in enumerate(entries):
+                    if not isinstance(entry, dict) or not isinstance(entry.get("command"), str) or not entry["command"].strip():
+                        fail(f"integrations/cursor/hooks.json: {event}[{index}] needs a non-empty command")
+                        continue
+                    if "node -e" in entry["command"] or entry["command"].strip().startswith("node "):
+                        fail(
+                            f"integrations/cursor/hooks.json: {event}[{index}] must not depend on Node on PATH"
+                        )
+                    windows = entry.get("commandWindows")
+                    if windows is not None and (not isinstance(windows, str) or not windows.strip()):
+                        fail(f"integrations/cursor/hooks.json: {event}[{index}].commandWindows must be a non-empty string when set")
 
 
 def check_openai_zip_excludes_cursor() -> None:
