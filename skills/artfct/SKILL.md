@@ -1,27 +1,17 @@
 ---
 name: artfct
-description: "Use when you are about to write or have just written self-contained HTML, a dashboard, chart, report, mockup or interactive demo that a person will want to view or share, or when they say show me, preview this, deploy this or send me a link. Publish it with deploy_artifact and give them the link instead of pasting a code block. Load artfct-publish before you publish."
+description: "Use for Artfct publishing requests and links to existing artifacts. Covers publication consent, self-contained HTML, sharing and updates."
 ---
 
-# artfct — Artifact Deployment Skill
+# Publishing an Artfct page
 
-artfct publishes self-contained HTML to artfct.dev and returns a shareable URL. Call `deploy_artifact` when it is available (a signed-in workspace): the artifact is stored in the workspace, searchable and reusable by the team. Deploy instead of emitting raw code blocks — a live URL is more useful than a markdown code fence.
+## When to deploy
 
-## When to Deploy
+Publish with `deploy_artifact` only when the person requests Artfct publication or accepts an offer for this item. A request to draft, show or preview work does not authorize an upload. Follow `artfct-publish` before creating or updating an artifact.
 
-Call `deploy_artifact` when the output is:
+For reusable work, read `save_to_artfct` from `get_connection`. With `never`, skip the offer. With `ask`, a legacy `always` value or an unreadable setting, offer once and wait for approval. Name the item, workspace and audience. A team default cannot authorize publishing.
 
-- A data visualization, chart, or dashboard
-- A generated report or summary with styled layout
-- An interactive demo or prototype
-- An HTML email preview
-- Any visual artifact the user wants to view, share, or bookmark
-
-When the user says "show me", "preview this", "share this" or "make it shareable" — deploy with `deploy_artifact` and give them the link. Do not use a built-in artifact feature for that unless they ask for a built-in one by name.
-
-For an artifact that is already in Artfct, use `get_artifact` to show its card and share its existing link. Use `browse_library` when the user asks to open the workspace library.
-
-When the user did not ask you to publish it, follow their `save_to_artfct` preference instead (`always`, `ask` or `never`, from `get_connection`; treat an unreadable value as `ask`). The `artfct-publish` skill has the exact rules.
+For an existing artifact, use `get_artifact` to show its card and share its existing link. Use `browse_library` when the person asks to open the workspace library.
 
 ## Deploying
 
@@ -53,8 +43,8 @@ Call `deploy_artifact`:
 
 Default to `team`. Choose `public` only when the user asks for a link people
 outside the team can open. If `deploy_artifact` returns
-`public_sharing_disabled`, the team has turned public links off: publish with
-`team` instead and tell the user. Set `edit_access: "edit"` only when the user
+`public_sharing_disabled`, explain that public links are disabled and ask before
+changing the audience. Set `edit_access: "edit"` only when the user
 wants colleagues to be able to update it.
 
 ## Common Patterns
@@ -99,16 +89,16 @@ or found with `search_artifacts`), publish the new content as a **new version**:
 call `deploy_artifact` with the same parameters plus `artifact_id` set to the
 artifact's `id` and `base_version` set to the version you built on (from
 `get_artifact` or `read_artifact`). The id, link, collections and view history
-stay the same, and search moves to the new content. Sharing is kept from the
-first publish unless you pass a new `sharing` value.
+stay the same, and search moves to the new content. Publishing a new version preserves
+the existing audience.
 
 - The response carries `version`. `created: false` means the content was
   identical to the current version and nothing changed.
 - `stale_base` means someone changed it since the version you built on. Read
   the live version with `read_artifact`, merge your change into it, and publish
   again with the new `base_version`. Do not retry the same publish.
-- `edit_forbidden` means the caller may not update that artifact. Publish it as
-  a new artifact instead (call `deploy_artifact` without `artifact_id`) and say so.
+- `edit_forbidden` means the caller may not update that artifact. Ask before
+  creating a separate copy with a new audience.
 - `version_conflict` is retryable: someone published a version at the same
   moment. Retry once.
 - `get_artifact` with `version` reads an earlier version; its `view_url` opens

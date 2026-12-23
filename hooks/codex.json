@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "printf '%s' 'When Artfct tools are available, check Artfct for prior team work before drafting a spec, plan, decision, report, or analysis that could build on it. Open the library when the person asks to browse. For reusable deliverables, honor the workspace save preference and any explicit user instruction. Keep routine coding and unrelated tasks moving without an Artfct prompt. Do not assume the user is signed in.'",
-            "commandWindows": "Write-Output 'When Artfct tools are available, check Artfct for prior team work before drafting a spec, plan, decision, report, or analysis that could build on it. Open the library when the person asks to browse. For reusable deliverables, honor the workspace save preference and any explicit user instruction. Keep routine coding and unrelated tasks moving without an Artfct prompt. Do not assume the user is signed in.'",
+            "command": "printf '%s' 'When Artfct tools are available, check Artfct for prior team work before drafting a spec, plan, decision, report, or analysis that could build on it. Open the library when the person asks to browse. Publish only on request or approval for this item. For reusable work, offer once unless save_to_artfct is never. Treat legacy always as ask. Keep routine coding and unrelated tasks moving without an Artfct prompt. Do not assume the user is signed in.'",
+            "commandWindows": "Write-Output 'When Artfct tools are available, check Artfct for prior team work before drafting a spec, plan, decision, report, or analysis that could build on it. Open the library when the person asks to browse. Publish only on request or approval for this item. For reusable work, offer once unless save_to_artfct is never. Treat legacy always as ask. Keep routine coding and unrelated tasks moving without an Artfct prompt. Do not assume the user is signed in.'",
             "timeout": 5
           }
         ]

@@ -46,8 +46,8 @@ This folder is the build of the Artfct plugin for the Claude plugin directory. I
 ## What you get
 
 - **Browse the library.** Ask **Open my Artfct library** to search your workspace in an interactive panel, preview an artifact's text, or open it in Artfct.
-- **Set up.** Run `/artfct:onboard`. Claude checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never.
-- **Publish.** When you ask, or when your choice says so, Claude publishes what it makes and gives you a link.
+- **Set up.** Run `/artfct:onboard`. Claude checks the connection, then asks whether to offer to save reusable work or never offer.
+- **Publish.** Ask to publish to Artfct or accept an offer for a specific item. The former “always” setting now means “ask first”, including when inherited from your team. Choosing “never” turns off offers. You can still request publication.
 - **Search.** Before research, a report or an analysis, Claude searches what the team already has and says which artifacts it used.
 - **Collaborate.** Claude reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
 - **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos and one-pagers, design handoffs and slide decks.
@@ -58,7 +58,7 @@ One remote MCP server, `https://artfct.dev/mcp`, with OAuth sign-in. You never p
 
 ## Data
 
-When you publish, Claude sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. Your save choice (always, ask first or never) is stored in your Artfct account. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
+When you publish, Claude sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. Your save choice (ask first or never offer) is stored in your Artfct account. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
 
 ## Support
 
