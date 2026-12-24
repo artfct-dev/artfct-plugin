@@ -92,6 +92,8 @@ artifact's `id` and `base_version` set to the version you built on (from
 stay the same, and search moves to the new content. Publishing a new version preserves
 the existing audience.
 
+Immediately before each update or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again. A title match or unchanged `base_version` cannot confirm who can open the page.
+
 - The response carries `version`. `created: false` means the content was
   identical to the current version and nothing changed.
 - `stale_base` means someone changed it since the version you built on. Read
@@ -100,7 +102,7 @@ the existing audience.
 - `edit_forbidden` means the caller may not update that artifact. Ask before
   creating a separate copy with a new audience.
 - `version_conflict` is retryable: someone published a version at the same
-  moment. Retry once.
+  moment. Recheck the target and audience before retrying once.
 - `get_artifact` with `version` reads an earlier version; its `view_url` opens
   that version.
 

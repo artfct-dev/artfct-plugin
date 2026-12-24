@@ -7,6 +7,8 @@ description: "A shared kanban board: columns, cards, and nothing else. The team 
 
 Follow `artfct-publish` before sharing work on a board. Apply the triggers below only when the person has asked to track that work on this board or approved the update. The board is data you and the page share: the page renders the `cards` collection, and you keep the rows true.
 
+Write only when the person requests or approves the change. Immediately before each write or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again.
+
 ## Board schema
 
 Collection `cards`, indexed on `column`:

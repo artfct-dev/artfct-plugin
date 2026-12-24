@@ -7,6 +7,8 @@ description: "A shared knowledge base with an index, cross-linked pages, an acti
 
 Build and maintain this team's wiki: ingest sources, answer from the wiki, lint it on request. Works pulled as `private` (personal knowledge) or `team` (shared); pages carry `visibility` and the page header shows which mode it is in.
 
+Write only when the person requests or approves the change. Immediately before each write or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again.
+
 ## Board schema
 
 Collections `pages` (index on `title`) and `activity` (index on `ts`):

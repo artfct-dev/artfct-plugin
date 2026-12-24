@@ -311,9 +311,21 @@ def check_publish_consent() -> None:
                      "artfct-announcements", "artfct-kanban"):
             if "`artfct-publish`" not in (skills / name / "SKILL.md").read_text():
                 fail(f"{skills / name}: missing publishing policy reference")
+        onboarding = (skills / "onboard/SKILL.md").read_text()
+        if "Only when you reach a pending `ask_save_preference` step" not in onboarding:
+            fail(f"{skills}: only offer save choices during the pending onboarding step")
         for path in skills.glob("*/SKILL.md"):
+            text = path.read_text()
+            if "`base_version`" in text or path.parent.name in {
+                "artfct-kanban", "artfct-team-wiki", "artfct-announcements",
+                "artfct-templates", "artfct-data",
+            }:
+                for phrase in ("or retry, call `get_artifact` without `version`",
+                               "artifact ID and current `sharing`", "stop and ask again"):
+                    if phrase not in text:
+                        fail(f"{path}: missing audience check for {phrase}")
             if re.search(r"`always`:\s*publish|publish it, then tell|save_memory_note|built-in artifact feature",
-                         path.read_text(), re.IGNORECASE):
+                         text, re.IGNORECASE):
                 fail(f"{path}: obsolete publishing or onboarding instruction")
 
 

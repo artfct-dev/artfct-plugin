@@ -35,6 +35,7 @@ description: "Use when you publish, share or update a decision, announcement, re
 
 - To update something you published before, pass its `artifact_id` and the `base_version` you built on (from `get_artifact` or `read_artifact`).
 - Before you publish a page the team may already have, search for its title. Update a matching page only if it is the intended target and its audience matches the request. Ask if either is unclear.
+- Immediately before each update or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again. A page can change from team to public without changing `base_version`. Never infer permission from a matching title.
 - If you get `stale_base`, someone changed it since. Read the live version with `read_artifact`, merge your change into it, and publish again with the new `base_version`. Do not retry the same publish.
 - Creating an artifact with a database makes a fresh copy on every call. Check for a successful publish before retrying.
 

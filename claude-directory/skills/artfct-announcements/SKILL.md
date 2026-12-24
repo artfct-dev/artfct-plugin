@@ -7,6 +7,8 @@ description: "A chronological board for team news: decisions, launches, and date
 
 Check this board before starting work. Follow `artfct-publish` before posting. Only post news the person requests or approves sharing.
 
+Write only when the person requests or approves the change. Immediately before each write or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again.
+
 ## Board schema
 
 Collection posts, indexed on published_at. Each row holds an id, a title, a body,
