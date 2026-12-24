@@ -28,9 +28,11 @@ The page also carries a snapshot block for search and for readers without JavaSc
 
 ## Flow
 
+Immediately before each update or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again. Apply this separately to each post, including status changes and superseded snapshots.
+
 1. Search the library for the same topic with `search_artifacts` before you write anything. Use the decision's own words as the query.
 2. `read_artifact` each post you rely on or might duplicate, and cite its id and version in your post.
-3. If an existing post already covers the same decision, update it with `artifact_id` and `base_version` (from `read_artifact` or `get_artifact`) instead of publishing a duplicate.
+3. If an existing post covers the same decision, confirm the intended post and audience before updating it with `artifact_id` and `base_version` (from `read_artifact` or `get_artifact`) instead of publishing a duplicate.
 4. Otherwise, declare the `post` collections in the db manifest and seed `details` with the real kind, owner and status. Pass this as the `db` argument of `deploy_artifact`:
 
 ```json

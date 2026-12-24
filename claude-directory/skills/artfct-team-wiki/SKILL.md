@@ -7,6 +7,8 @@ description: "A shared knowledge base with an index, cross-linked pages, an acti
 
 Build and maintain this team's wiki: ingest sources, answer from the wiki, lint it on request. Works pulled as `private` (personal knowledge) or `team` (shared); pages carry `visibility` and the page header shows which mode it is in.
 
+Write only when the person requests or approves the change. Immediately before each write or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again.
+
 ## Board schema
 
 Collections `pages` (index on `title`) and `activity` (index on `ts`):
@@ -33,7 +35,7 @@ Read the source, discuss takeaways when the user is present, then write or updat
 
 ## Query
 
-Read the index first (`db_list` on `pages` — at most 100 rows per page; page through all cursors before filtering so pages beyond the first page are not missed), then read only the pages it points at. Answer with citations (`[[slug]]`). When several pages match a query (e.g. a general overview and a specific decision page), disambiguate by citing both, preferring the page with the more recent or authoritative source, and stating how they relate. File good answers back as new pages plus one activity entry (`query | <topic>`).
+Read the index first (`db_list` on `pages` — at most 100 rows per page; page through all cursors before filtering so pages beyond the first page are not missed), then read only the pages it points at. Answer with citations (`[[slug]]`). When several pages match a query (e.g. a general overview and a specific decision page), disambiguate by citing both, preferring the page with the more recent or authoritative source, and stating how they relate. Follow `artfct-publish` before saving an answer. Only if the person requests or approves filing it, create a page and one activity entry (`query | <topic>`).
 
 ## Lint
 
@@ -41,9 +43,9 @@ On request, check: contradictions between pages, stale claims superseded by newe
 
 ## Private vs team
 
-On a `private` wiki (`sharing: private`), anything goes. On a `team` wiki (`sharing: team`), Spec 20 has no row-level ACLs, so **every row is readable by everyone on the team** — `visibility` is an organizational tag only, not an access boundary:
+On a `private` wiki, the owner and team admins can read the pages. On a `team` wiki (`sharing: team`), Spec 20 has no row-level ACLs, so **every row is readable by everyone on the team** — `visibility` is an organizational tag only, not an access boundary:
 
-- `shared`: team decisions, architecture, runbooks, domain concepts, and vetted syntheses — cite sources (`{label, ref}`) and file shared answers back here.
+- `shared`: team decisions, architecture, runbooks, domain concepts, and vetted syntheses — cite sources (`{label, ref}`) and file approved answers here.
 - `personal`: rough or unvetted drafts kept visible on the team wiki before they are ready for the team.
 
 Never store secrets, credentials, HR/personal data, or private 1:1 context anywhere on a `team` wiki (not even in a `personal`-tagged page). Direct the user to pull a separate `sharing: private` wiki for private knowledge, and say when an answer was withheld for that reason.

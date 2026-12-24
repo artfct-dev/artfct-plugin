@@ -12,8 +12,8 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 
 - **Browse the library.** Ask **Open my Artfct library** to search your workspace in an interactive panel on hosts that support MCP Apps. In supported desktop chats, you can also open the library from the sidebar or conversation panel. Preview an artifact’s text, add its reference to the chat, or open the full artifact in Artfct.
 - **Use Artfct in the composer.** On hosts with plugin item mentions, look up an Artfct artifact by title with `@`. On hosts with native plugin settings, change your save preference from the Artfct plugin details.
-- **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`; in Cursor, run `/onboard`). It checks the connection, then asks once whether it may save what it makes to your team's library: always, ask first, or never. Tell your AI any time to change it.
-- **Publish.** When you ask, or when your choice says so, your AI publishes what it makes and gives you a link, instead of pasting raw code. With "ask first" it offers once and respects a no.
+- **Set up.** Ask your AI to set up Artfct (in Claude, run `/artfct:onboard`; in Cursor, run `/onboard`). It checks the connection, then asks whether to offer to save reusable work or never offer. Tell your AI any time to change it.
+- **Publish.** Ask to publish to Artfct or accept an offer for a specific item. The former “always” setting now means “ask first”, including when inherited from your team. Choosing “never” turns off offers. You can still request publication.
 - **Search.** Before research, a report or an analysis, your AI searches what the team already has and says which artifacts it used.
 - **Collaborate.** Your AI reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
 - **Timely reminders.** Claude Code and manually installed Codex plugins can remind the agent at session start to look for prior team work and follow your Artfct save preference. Codex asks you to review and trust the hook before it runs.
@@ -75,7 +75,7 @@ The session-start hooks only print a fixed reminder. They make no network calls 
 
 ## Data
 
-When you publish, your AI sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. When you tell your AI how you want it to save what it makes (always, ask first or never), that choice is stored in your Artfct account, and a team admin can set a default for the team. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
+When you publish, your AI sends the artifact's files and title to your team's Artfct workspace, and you choose who can see it. When you search, it sends your search words and reads back the matching artifacts you are allowed to see. When you tell your AI how you want it to save what it makes (ask first or never offer), that choice is stored in your Artfct account, and a team admin can set a default for the team. Nothing else leaves your computer. See the [privacy policy](https://artfct.dev/privacy).
 
 ## Support
 
