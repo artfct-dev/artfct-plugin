@@ -311,6 +311,9 @@ def check_publish_consent() -> None:
                      "artfct-announcements", "artfct-kanban"):
             if "`artfct-publish`" not in (skills / name / "SKILL.md").read_text():
                 fail(f"{skills / name}: missing publishing policy reference")
+        deck = (skills / "presentation/SKILL.md").read_text()
+        if not 0 <= deck.find("**Check consent.**") < deck.find("**Find an existing deck.**"):
+            fail(f"{skills}: check publication consent before offering to update a deck")
         onboarding = (skills / "onboard/SKILL.md").read_text()
         if "Only when you reach a pending `ask_save_preference` step" not in onboarding:
             fail(f"{skills}: only offer save choices during the pending onboarding step")
