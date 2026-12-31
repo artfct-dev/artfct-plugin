@@ -7,9 +7,24 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://artfct.dev/mcp/chatgpt"
-AUTHORIZATION_URL = "https://artfct.dev/oauth/authorize"
-TOKEN_URL = "https://artfct.dev/oauth/token"
-REGISTRATION_URL = "https://artfct.dev/oauth/register"
+AUTH_SERVER_BASE = "https://artfct.dev"
+AUTHORIZATION_URL = f"{AUTH_SERVER_BASE}/oauth/authorize"
+TOKEN_URL = f"{AUTH_SERVER_BASE}/oauth/token"
+REGISTRATION_URL = f"{AUTH_SERVER_BASE}/oauth/register"
+REVOCATION_URL = f"{AUTH_SERVER_BASE}/oauth/revoke"
+SCOPES_SUPPORTED = [
+    "artifacts:delete",
+    "artifacts:deploy",
+    "artifacts:read",
+    "collections:read",
+    "collections:write",
+    "comments:write",
+    "data:read",
+    "data:write",
+    "email",
+    "openid",
+    "usage:read",
+]
 
 
 def main():
@@ -26,12 +41,18 @@ def main():
         "com.openai": {
             "auth": {
                 "type": "mixed",
+                "authorizationServerBase": AUTH_SERVER_BASE,
                 "authorizationUrl": AUTHORIZATION_URL,
                 "tokenUrl": TOKEN_URL,
                 "registrationUrl": REGISTRATION_URL,
+                "revocationUrl": REVOCATION_URL,
                 "client": {"mode": "dcr"},
+                "tokenEndpointAuthMethodsSupported": ["none"],
+                "authorizationResponseIssParameterSupported": False,
+                "oidcEnabled": False,
                 "resource": ENDPOINT,
                 "baseScopes": ["artifacts:read"],
+                "scopesSupported": SCOPES_SUPPORTED,
             }
         }
     }
