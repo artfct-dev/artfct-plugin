@@ -52,6 +52,8 @@ def main():
                 "oidcEnabled": False,
                 "resource": ENDPOINT,
                 "baseScopes": ["artifacts:read"],
+                # The Portal requires explicit defaults with scopesSupported. Keep tool scopes opt-in.
+                "defaultScopes": [],
                 "scopesSupported": SCOPES_SUPPORTED,
             }
         }
