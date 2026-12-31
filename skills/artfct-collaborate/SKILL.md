@@ -8,6 +8,7 @@ description: "Use when updating a page others may have changed, or when reading,
 ## Updating safely
 
 - Read before you write. Take the current version with `read_artifact`, make your change, and publish with `base_version` set to the version you read.
+- Immediately before each update or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again.
 - On `stale_base`, merge into the live version and publish again. Never overwrite newer work.
 - You can only publish a new version when the artifact is yours or was shared with you for editing (`can_edit` in `get_artifact`).
 
