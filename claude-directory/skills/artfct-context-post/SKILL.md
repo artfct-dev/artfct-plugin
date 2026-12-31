@@ -3,8 +3,6 @@ name: artfct-context-post
 description: "Use when the person asks to publish a decision, announcement, policy or other team context post, or to update or supersede one."
 ---
 
-> **Starter files in this build.** Each starter file in `assets/` is stored as `<file>.md`, holding the file's exact contents in one code block. To use one, copy the code block's contents into a file with the original name (drop the `.md`), for example `assets/deck-starter/app.js.md` gives `app.js`.
-
 # Context post skill
 
 Use this when the person asks you to publish a decision, an announcement, a topic, a policy, an options page or a brand note as a team post, or to update or supersede one. To pull an existing announcement board, use the `artfct-announcements` topic instead.
@@ -28,10 +26,12 @@ The page also carries a snapshot block for search and for readers without JavaSc
 
 ## Flow
 
+Immediately before each update or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again. Apply this separately to each post, including status changes and superseded snapshots.
+
 1. Search the library for the same topic with `search_artifacts` before you write anything. Use the decision's own words as the query.
 2. `read_artifact` each post you rely on or might duplicate, and cite its id and version in your post.
-3. If an existing post already covers the same decision, update it with `artifact_id` and `base_version` (from `read_artifact` or `get_artifact`) instead of publishing a duplicate.
-4. Otherwise, declare the `post` collections in the db manifest and seed `details` with the real kind, owner and status. Pass this as the `db` argument of `deploy_artifact`:
+3. If an existing post covers the same decision, confirm the intended post and audience before updating it with `edit_artifact` (read it first with `read_artifact` and `format: source`) instead of publishing a duplicate.
+4. Otherwise, pull the server-hosted `post-starter` template via `pull_template` (`template: "post-starter"`, which ships `index.html`, `post.css`, `app.js`, and the `post` database collections) or declare the `post` collections directly in the `db` argument of `deploy_artifact` and seed `details` with the real kind, owner and status:
 
 ```json
 {
@@ -59,7 +59,7 @@ Seed `status` as `current` for a post you publish now. Use `draft` only when the
 5. Deploy the post with `deploy_artifact`, `artifact_type: post` and a two-to-four-word title. Keep the snapshot values equal to the data values, in title case. Keep the `view_url` from the result.
 6. When this decision supersedes an older post, do it after step 5, because you need the new post's id and view URL:
    a. `db_update` the old post with its artifact `id`, collection `post`, doc_id `details`, and `data` `{"status": "superseded", "replaced_by": "<new artifact id>"}`.
-   b. Republish the old post with `artifact_id` and its `base_version`. Its snapshot shows Status `Superseded` and a Replaced by link to the new view URL.
+   b. Republish the old post with `edit_artifact`: read its source, then change only the snapshot, with its `artifact_id` and `base_version`. It shows Status `Superseded` and a Replaced by link to the new view URL.
 7. Run one findability search: `search_artifacts` with the post title. If the post comes back, stop. If it does not, say so once. Do not publish again to fix it.
 
 ## Options
@@ -78,7 +78,7 @@ Close the loop, in order:
 
 1. Publish the decision post with `artifact_type: post` and kind `decision`. Name the chosen option and link `<options view_url>#option-x`.
 2. `db_update` the options post's `post/details` with `status: "superseded"` and `replaced_by` set to the decision's artifact id.
-3. Republish the options post with `artifact_id` and `base_version`. Its snapshot shows Status `Superseded` and a Replaced by link.
+3. Republish the options post with `edit_artifact`: read its source, then change only the snapshot, with its `artifact_id` and `base_version`. It shows Status `Superseded` and a Replaced by link.
 
 Refusals:
 

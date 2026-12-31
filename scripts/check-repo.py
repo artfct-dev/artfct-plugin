@@ -299,7 +299,40 @@ def check_cursor_package() -> None:
                 fail(f"integrations/cursor/mcp.json: unexpected fields {sorted(set(server) - {'url', 'headers', 'auth'})}")
 
 
-def check_openai_zip_excludes_cursor() -> None:
+def check_publish_consent() -> None:
+    """Catch instructions that bypass consent, including old client defaults."""
+    for root in (ROOT, DIRECTORY):
+        skills = root / "skills"
+        policy = (skills / "artfct-publish/SKILL.md").read_text()
+        for phrase in ("legacy `always`", "as `ask`", "wait for approval", "`never`: do not offer"):
+            if phrase not in policy:
+                fail(f"{skills}: missing save consent guidance for {phrase}")
+        for name in ("presentation", "artfct-handoff", "artfct-team-wiki",
+                     "artfct-announcements", "artfct-kanban"):
+            if "`artfct-publish`" not in (skills / name / "SKILL.md").read_text():
+                fail(f"{skills / name}: missing publishing policy reference")
+        deck = (skills / "presentation/SKILL.md").read_text()
+        if not 0 <= deck.find("**Check consent.**") < deck.find("**Find an existing deck.**"):
+            fail(f"{skills}: check publication consent before offering to update a deck")
+        onboarding = (skills / "onboard/SKILL.md").read_text()
+        if "Only when you reach a pending `ask_save_preference` step" not in onboarding:
+            fail(f"{skills}: only offer save choices during the pending onboarding step")
+        for path in skills.glob("*/SKILL.md"):
+            text = path.read_text()
+            if "`base_version`" in text or path.parent.name in {
+                "artfct-kanban", "artfct-team-wiki", "artfct-announcements",
+                "artfct-templates", "artfct-data",
+            }:
+                for phrase in ("or retry, call `get_artifact` without `version`",
+                               "artifact ID and current `sharing`", "stop and ask again"):
+                    if phrase not in text:
+                        fail(f"{path}: missing audience check for {phrase}")
+            if re.search(r"`always`:\s*publish|publish it, then tell|save_memory_note|built-in artifact feature",
+                         text, re.IGNORECASE):
+                fail(f"{path}: obsolete publishing or onboarding instruction")
+
+
+def check_openai_zip() -> None:
     with tempfile.TemporaryDirectory() as temp:
         zip_path = Path(temp) / "artfct-openai.zip"
         result = subprocess.run(
@@ -312,6 +345,10 @@ def check_openai_zip_excludes_cursor() -> None:
             fail(f"scripts/package-openai.py failed while checking Cursor exclusions: {result.stderr.strip()}")
             return
         with ZipFile(zip_path) as archive:
+            for skill in (ROOT / "skills").glob("*/SKILL.md"):
+                path = skill.relative_to(ROOT).as_posix()
+                if path not in archive.namelist() or archive.read(path) != skill.read_bytes():
+                    fail(f"OpenAI ZIP has missing or outdated skill: {path}")
             for name in archive.namelist():
                 lowered = name.lower()
                 if ".cursor-plugin" in lowered or "integrations/cursor" in lowered:
@@ -339,7 +376,8 @@ check_manifests()
 check_front_matter()
 check_directory_rules()
 check_cursor_package()
-check_openai_zip_excludes_cursor()
+check_publish_consent()
+check_openai_zip()
 check_markdown_links()
 if errors:
     print("\n".join(f"error: {e}" for e in errors))
