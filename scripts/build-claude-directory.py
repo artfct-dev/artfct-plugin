@@ -50,7 +50,7 @@ This folder is the build of the Artfct plugin for the Claude plugin directory. I
 - **Publish.** Ask to publish to Artfct or accept an offer for a specific item. The former “always” setting now means “ask first”, including when inherited from your team. Choosing “never” turns off offers. You can still request publication.
 - **Search.** Before research, a report or an analysis, Claude searches what the team already has and says which artifacts it used.
 - **Collaborate.** Claude reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
-- **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos and one-pagers, design handoffs and slide decks.
+- **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos, design handoffs and slide decks, plus guidance for one-pagers, fliers and email previews.
 
 ## What it connects to
 
