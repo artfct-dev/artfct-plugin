@@ -20,7 +20,8 @@ description: "Use when you publish, share or update a decision, announcement, re
 - Give one self-contained HTML document (up to 1 MB) in `html`, or a bundle in `files` (up to 500 files, 8 MB). Text in the page is what gets indexed and found, so keep the real content in the HTML, not in images.
 - A published page can only load its own files. An inline `<script>` block, an event-handler attribute such as `onclick=`, and any script, image or font from another site are blocked, and so are base64 `data:` images and fonts. The page still shows, just without them, and nothing on the page says why. For anything interactive or with images or fonts, publish a bundle in `files`: put the JavaScript in its own file such as `app.js`, load it with `<script src="app.js"></script>`, and add images, fonts and any library to the bundle as files. Inline `<style>` blocks and `style=` attributes are fine.
 - New artifacts are shared with the team by default. Do not widen `sharing` to `public` unless the person asked for it.
-- Never put secrets, keys, tokens or personal data in an artifact.
+- For authoring taste rules and available server templates, call `get_guidance` with `intent` (`dashboard`, `report`, `diagram`, `deck`, `doc`, `board`, `wiki`, `mockup`) before writing from scratch.
+- For typography without external CDNs, use Artfct's first-party `/__artfct/fonts/` stylesheets (`newsreader.css`, `instrument-sans.css`, `manrope.css`, `jetbrains-mono.css`, `all.css`) or bundle your own font files.
 
 ## Title and description
 
@@ -33,8 +34,11 @@ description: "Use when you publish, share or update a decision, announcement, re
 
 ## Updating
 
+- Never put secrets, keys, tokens or personal data in an artifact.
 - To change part of a page, use `edit_artifact`: read it with `read_artifact` and `format: source`, then replace the exact text. See topic `collaborate`.
+- To update only sibling data files (`data.json`, `data.csv`) or binary assets, use `deploy_artifact` with `artifact_id`, `base_version`, and `mode: "patch"`.
 - To replace a whole page you published before, pass its `artifact_id` and the `base_version` you built on (from `get_artifact` or `read_artifact`). Never publish the plain text `read_artifact` returns by default: it has lost its formatting.
+- When updating or editing a live `public` artifact, pass `expected_sharing: "public"` (and optionally `expected_title`) to confirm the public write.
 - Before you publish a page the team may already have, search for its title. Update a matching page only if it is the intended target and its audience matches the request. Ask if either is unclear.
 - Immediately before each update or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against the approved target and audience. If either changed or cannot be verified, stop and ask again. A page can change from team to public without changing `base_version`. Never infer permission from a matching title.
 - If you get `stale_base`, someone changed it since. Read the live source with `read_artifact` and `format: source`, recheck the target and audience, make your change again on that version, and publish with the new `base_version`. Do not retry the same publish.

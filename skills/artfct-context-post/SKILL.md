@@ -31,7 +31,7 @@ Immediately before each update or retry, call `get_artifact` without `version`. 
 1. Search the library for the same topic with `search_artifacts` before you write anything. Use the decision's own words as the query.
 2. `read_artifact` each post you rely on or might duplicate, and cite its id and version in your post.
 3. If an existing post covers the same decision, confirm the intended post and audience before updating it with `edit_artifact` (read it first with `read_artifact` and `format: source`) instead of publishing a duplicate.
-4. Otherwise, declare the `post` collections in the db manifest and seed `details` with the real kind, owner and status. Pass this as the `db` argument of `deploy_artifact`:
+4. Otherwise, pull the server-hosted `post-starter` template via `pull_template` (`key: "post-starter"`, which ships `index.html`, `post.css`, `app.js`, and the `post` database collections) or declare the `post` collections directly in the `db` argument of `deploy_artifact` and seed `details` with the real kind, owner and status:
 
 ```json
 {
