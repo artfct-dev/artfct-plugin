@@ -7,6 +7,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://artfct.dev/mcp/chatgpt"
+AUTHORIZATION_URL = "https://artfct.dev/oauth/authorize"
+TOKEN_URL = "https://artfct.dev/oauth/token"
 
 
 def main():
@@ -23,6 +25,8 @@ def main():
         "com.openai": {
             "auth": {
                 "type": "mixed",
+                "authorizationUrl": AUTHORIZATION_URL,
+                "tokenUrl": TOKEN_URL,
                 "client": {"mode": "dcr"},
                 "resource": ENDPOINT,
                 "baseScopes": ["artifacts:read"],
