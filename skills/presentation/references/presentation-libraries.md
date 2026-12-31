@@ -4,13 +4,13 @@
 
 | Approach | Use when |
 |----------|----------|
-| **Deck starter** (`assets/deck-starter/`) | Default — no dependencies, fast, passes the publish contract; see SKILL.md |
+| **Deck starter** (`pull_template` `key: "deck-starter"`) | Default — no dependencies, fast, passes the publish contract; see SKILL.md |
 | **Reveal.js** | User needs advanced features: fragments, themes, speaker notes, PDF export |
 | **Pure CSS** | Ultra-minimal, user specifies a specific aesthetic |
 
 ## Default: Deck Starter
 
-Fill only `index.html` from `assets/deck-starter/` and copy `deck.css` and `app.js` unchanged. Add or remove `<section class="slide">` blocks as the outline needs. The starter's navigation, scaling and print rules come with `deck.css` and `app.js`. Theme it with `--deck-*` and `--type-*` tokens on the stage, as SKILL.md describes.
+Pull the server-hosted `deck-starter` template with `pull_template` (`key: "deck-starter"`, which ships `index.html`, `deck.css`, and `app.js`), read `index.html` via `read_artifact` (`format: source`), and edit only `index.html` with `edit_artifact`. Add or remove `<section class="slide">` blocks as the outline needs. The starter's navigation, scaling and print rules come with `deck.css` and `app.js`. Theme it with `--deck-*` and `--type-*` tokens on the stage, as SKILL.md describes.
 
 ---
 
