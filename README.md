@@ -17,7 +17,7 @@ Artfct keeps the reports, dashboards, specs, tables and mockups your team's AI t
 - **Search.** Before research, a report or an analysis, your AI searches what the team already has and says which artifacts it used.
 - **Collaborate.** Your AI reads before it updates, so it never overwrites a teammate's newer version, and it can read and add comments.
 - **Timely reminders.** Claude Code and manually installed Codex plugins can remind the agent at session start to look for prior team work and follow your Artfct save preference. Codex asks you to review and trust the hook before it runs.
-- **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos and one-pagers, design handoffs and slide decks.
+- **Templates and formats.** Kanban boards, a team wiki, an announcement board, decision posts, memos, design handoffs and slide decks, plus guidance for one-pagers, fliers and email previews.
 
 ## Install
 
