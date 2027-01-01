@@ -68,7 +68,7 @@ on the host and the connected Artfct account.
 The plugin connects to one remote MCP server, `https://artfct.dev/mcp`, and includes fourteen skills. Claude Code, Cursor and Antigravity also load the bundled Librarian. Cursor and Antigravity load the library-grounding rule.
 
 - **Core:** `onboard`, `artfct`, `artfct-publish`, `artfct-search`, `artfct-collaborate` and `artfct-data`
-- **Templates:** `artfct-templates`, `artfct-kanban`, `artfct-team-wiki` and `artfct-announcements`
+- **Templates:** `artfct-templates`, `artfct-kanban`, `artfct-team-wiki`, `artfct-announcements` and `artfct-handoffs`
 - **Formats:** `artfct-context-post`, `artfct-team-doc`, `artfct-handoff` and `presentation`
 
 The session-start hooks only print a fixed reminder. They make no network calls and read no files. The OpenAI directory package uses skills and MCP to guide agents.
