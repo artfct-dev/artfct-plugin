@@ -12,7 +12,7 @@ The steps for passing work between agents with claims and leases live on the Art
 
 ## Always
 
-- Write only when the person asked for the change or asked to track this work here.
+- Write only when the person asked you to work from this board or approved the change. That covers claiming, renewing, delivering and completing the work they asked for. Opening a handoff for someone else needs its own request.
 - Right before each change or retry, call `get_artifact` without `version`. Check the artifact ID and current `sharing` against what the person approved. If either changed or cannot be checked, stop and ask again.
 - Use the `handoff_*` tools. Never change handoff rows with the `db_*` tools, and never delete them.
 - Use a new `idempotency_key` for each operation. Reuse one only to retry that exact call.
