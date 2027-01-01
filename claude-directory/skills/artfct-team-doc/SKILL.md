@@ -7,7 +7,7 @@ description: "Use when the person asks to publish a memo, letter, short report o
 
 The steps for memos, letters, short reports, one-page briefs, fliers and email previews live on the Artfct server, so they are always current. This file only says when to fetch them and what must always hold.
 
-1. Before you write, pull a template or publish anything, call `get_guidance` with topic `team-doc`, even if you have done this kind of doc before. Follow the steps it returns.
+1. Before you write, pull a template or publish anything, call `get_guidance` with topic `team-doc` first. Follow the steps it returns. Once in a conversation is enough.
 2. If `get_guidance` is not available or fails, tell the person that Artfct is not connected and offer the `onboard` skill. Do not make up the steps or publish another way.
 
 ## Always
