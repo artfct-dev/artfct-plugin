@@ -321,7 +321,9 @@ def check_publish_consent() -> None:
             text = path.read_text()
             if "`base_version`" in text or path.parent.name in {
                 "artfct-kanban", "artfct-team-wiki", "artfct-announcements",
-                "artfct-templates", "artfct-data",
+                "artfct-templates", "artfct-data", "artfct-publish",
+                "artfct-collaborate", "artfct-context-post", "artfct-team-doc",
+                "artfct-handoff", "artfct-handoffs",
             }:
                 for phrase in ("or retry, call `get_artifact` without `version`",
                                "artifact ID and current `sharing`", "stop and ask again"):

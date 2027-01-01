@@ -1,6 +1,6 @@
 ---
 name: artfct-handoff
-description: "Use when the person asks for a mockup or design that an engineer or coding agent will build from, or for a handoff, developer spec or README for a design."
+description: "Use when the person asks for a mockup or design that an engineer or coding agent will build from, or for a design handoff pack, developer spec or README for a design. Not for passing work between agents."
 ---
 
 # Engineering handoff pack
